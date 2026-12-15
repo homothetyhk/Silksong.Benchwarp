@@ -61,6 +61,7 @@ public static class ChangeScene
                 HeroController.instance.cState.onConveyorV = false;
             }
             HeroController.instance.cState.nearBench = false;
+            HeroController.instance.WaterCtrl?.ExitWaterRegionIfInside();
         }
 
         SceneLoad load = GameManager.instance.sceneLoad;
