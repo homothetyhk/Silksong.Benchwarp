@@ -47,7 +47,7 @@ public class GUIController : MonoBehaviour
     public GameObject styleDeployDropdown = null!;
 
     public int page = 1;
-    public static int maxPages = 2;
+    public int maxPages = 1;
     public static int maxDropdowns = 11;
 
     // see ResetBuildParameters()
@@ -299,6 +299,7 @@ public class GUIController : MonoBehaviour
     private void BuildBenchMenu()
     {
         benchMenuCanvas = BuildCanvas("Bench Menu Canvas");
+        maxPages = (BenchList.BenchGroups.Count + (maxDropdowns - 1)) / maxDropdowns;
 
         ResetBuildParameters();
 
