@@ -47,7 +47,7 @@ public class GUIController : MonoBehaviour
     public GameObject styleDeployDropdown = null!;
 
     public int page = 1;
-    public static int maxPages = 2;
+    public int maxPages = 1;
     public static int maxDropdowns = 11;
 
     // see ResetBuildParameters()
@@ -296,9 +296,12 @@ public class GUIController : MonoBehaviour
         }
     }
 
+    private static int MaxPages(int amount, int perPage) => (amount + (perPage - 1)) / perPage;
+
     private void BuildBenchMenu()
     {
         benchMenuCanvas = BuildCanvas("Bench Menu Canvas");
+        maxPages = MaxPages(BenchList.BenchGroups.Count, maxDropdowns);
 
         ResetBuildParameters();
 
@@ -363,18 +366,18 @@ public class GUIController : MonoBehaviour
 
         doorAreaDropdown = BuildButton(doorMenuCanvas, "Areas", "BUTTON_LABEL(Areas)", -255, -btnOffsetY, TopRightCorner);
         DropdownRadioSwitch areaSwitch = doorAreaDropdown.AddComponent<DropdownRadioSwitch>();
-        areaSwitch.Init(doorAreaDropdown, "Areas", 5, 10);
+        areaSwitch.Init(doorAreaDropdown, "Areas", 5, MaxPages(DoorList.RoomGroups.Count, 5));
         areaSwitch.GetComponent<Button>().onClick.AddListener(areaSwitch.ToggleDropdown);
         areaSwitch.Populate(DoorList.RoomGroups.Select(g => g.MenuArea), autoOpen: false, localizable: true);
 
         doorRoomDropdown = BuildButton(doorMenuCanvas, "Rooms", "BUTTON_LABEL(Rooms)", btnOffsetX + (int)(5.5f * btnWidth), -btnOffsetY, TopLeftCorner);
         DropdownRadioSwitch roomSwitch = doorRoomDropdown.AddComponent<DropdownRadioSwitch>();
-        roomSwitch.Init(doorRoomDropdown, "Rooms", 6, 10);
+        roomSwitch.Init(doorRoomDropdown, "Rooms", 6, MaxPages(DoorList.MaxRoomsPerArea, 6));
         roomSwitch.GetComponent<Button>().onClick.AddListener(roomSwitch.ToggleDropdown);
         
         doorDoorDropdown = BuildButton(doorMenuCanvas, "Doors", "BUTTON_LABEL(Doors)", btnOffsetX + (int)(1.5f * btnWidth), -btnOffsetY, TopLeftCorner);
         DropdownRadioSwitch doorSwitch = doorDoorDropdown.AddComponent<DropdownRadioSwitch>();
-        doorSwitch.Init(doorDoorDropdown, "Doors", 2, 10);
+        doorSwitch.Init(doorDoorDropdown, "Doors", 2, MaxPages(DoorList.MaxDoorsPerRoom, 2));
         doorSwitch.GetComponent<Button>().onClick.AddListener(doorSwitch.ToggleDropdown);
 
         doorSelector.Setup(areaSwitch, roomSwitch, doorSwitch, DoorList.RoomGroups);

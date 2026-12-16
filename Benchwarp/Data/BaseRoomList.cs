@@ -412,6 +412,7 @@ public static class BaseRoomList
             Aqueduct_05__door_caravanTravelEnd,
             Aqueduct_05__door2,
             Aqueduct_05__left1,
+            Aqueduct_05__right1,
         ]),
     };
     public static RoomData Aqueduct_06 { get; } = new RoomData
@@ -617,6 +618,840 @@ public static class BaseRoomList
             Aspid_01__top5,
             Aspid_01__top6,
             Aspid_01__top7,
+        ]),
+    };
+    public static RoomData Bay_01 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_01,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_01__bot_sub,
+            Bay_01__door1,
+            Bay_01__door2,
+            Bay_01__door_arriveAtBay,
+            Bay_01__door_arriveAtBay_BlueIslandReady,
+            Bay_01__door_arriveByBoat,
+            Bay_01__left1,
+            Bay_01__top1,
+            Bay_01__top2,
+            Bay_01__top3,
+            Bay_01__top4,
+            Bay_01__top5,
+            Bay_01__top6,
+            Bay_01__top7,
+            Bay_01__top8,
+            // Bay_01__top9,  // Not a real transition, warps you under the sea?
+        ]),
+    };
+    public static RoomData Bay_02 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_02,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_02__bot1,
+            Bay_02__bot2,
+            Bay_02__bot3,
+            Bay_02__bot4,
+            Bay_02__bot5,
+            Bay_02__bot6,
+            Bay_02__bot7,
+            Bay_02__bot8,
+            Bay_02__bot9,
+            Bay_02__left1,
+            Bay_02__top1,
+        ]),
+    };
+    public static RoomData Bay_03 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_03,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_03__left1,
+            Bay_03__right1,
+        ]),
+    };
+    public static RoomData Bay_04 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_04,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_04__left1,
+            Bay_04__right1,
+        ]),
+    };
+    public static RoomData Bay_05 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_05,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_05__bot1,
+            Bay_05__left1,
+        ]),
+    };
+    public static RoomData Bay_06 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_06,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_06__right1,
+        ]),
+    };
+    public static RoomData Bay_Armada { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Armada,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Armada__bot2,
+            Bay_Armada__bot_sub,
+        ]),
+    };
+    public static RoomData Bay_Cave_01 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_01,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_01__bot_sub,
+            Bay_Cave_01__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_02 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_02,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_02__left1,
+            Bay_Cave_02__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_03 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_03,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_03__left1,
+            Bay_Cave_03__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_04 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_04,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_04__bot1,
+            Bay_Cave_04__right1,
+            Bay_Cave_04__top1,
+        ]),
+    };
+    public static RoomData Bay_Cave_05 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_05,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_05__bot1,
+            Bay_Cave_05__left1,
+            Bay_Cave_05__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_06 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_06,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_06__left1,
+            Bay_Cave_06__right1,
+            Bay_Cave_06__right2,
+            Bay_Cave_06__right3,
+        ]),
+    };
+    public static RoomData Bay_Cave_07 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_07,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_07__left1,
+        ]),
+    };
+    public static RoomData Bay_Cave_08 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_08,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_08__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_09 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_09,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_09__left1,
+            Bay_Cave_09__left2,
+        ]),
+    };
+    public static RoomData Bay_Cave_10 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_10,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_10__left1,
+            Bay_Cave_10__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_11 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_11,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_11__left1,
+        ]),
+    };
+    public static RoomData Bay_Cave_12 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_12,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_12__left1,
+            Bay_Cave_12__left2,
+            Bay_Cave_12__right1,
+        ]),
+    };
+    public static RoomData Bay_Cave_Sub { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Cave_Sub,
+        MapZone = MapZone.KELP_FOREST,
+        MapArea = MapAreaNames.Drowned_Depths,
+        TitledArea = TitledAreaNames.Drowned_Depths,
+        Gates = new([
+            Bay_Cave_Sub__left1,
+            Bay_Cave_Sub__top1,
+        ]),
+    };
+    public static RoomData Bay_Fort_01 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_01,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_01__bot_sub,
+            Bay_Fort_01__door_arriveByBoat,
+            Bay_Fort_01__right1,
+            Bay_Fort_01__top1,
+            Bay_Fort_01__top2,
+            Bay_Fort_01__top3,
+            Bay_Fort_01__top4,
+            Bay_Fort_01__top5,
+            Bay_Fort_01__top6,
+            Bay_Fort_01__top7,
+            Bay_Fort_01__top8,
+            Bay_Fort_01__top9,
+            Bay_Fort_01__top10,
+            Bay_Fort_01__top11,
+        ]),
+    };
+    // Bay_Fort_01b is cut content so we don't index it here.
+    public static RoomData Bay_Fort_02 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_02,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_02__left1,
+            Bay_Fort_02__left2,
+            Bay_Fort_02__right1,
+        ]),
+    };
+    public static RoomData Bay_Fort_03 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_03,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_03__left1,
+            Bay_Fort_03__right1,
+            Bay_Fort_03__right2,
+            Bay_Fort_03__right3,
+            Bay_Fort_03__right4,
+            Bay_Fort_03__right5,
+        ]),
+    };
+    public static RoomData Bay_Fort_04 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_04,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_04__bot1,
+            Bay_Fort_04__left1,
+        ]),
+    };
+    public static RoomData Bay_Fort_05 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_05,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_05__left1,
+            Bay_Fort_05__right1,
+        ]),
+    };
+    public static RoomData Bay_Fort_06 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_06,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_06__bot1,
+            Bay_Fort_06__bot2,
+            Bay_Fort_06__bot3,
+            Bay_Fort_06__bot4,
+            Bay_Fort_06__bot5,
+            Bay_Fort_06__bot6,
+            Bay_Fort_06__bot7,
+            Bay_Fort_06__bot8,
+            Bay_Fort_06__bot9,
+            Bay_Fort_06__bot10,
+            Bay_Fort_06__bot11,
+            Bay_Fort_06__right1,
+            Bay_Fort_06__right2,
+            Bay_Fort_06__right3,
+        ]),
+    };
+    public static RoomData Bay_Fort_07 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_07,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_07__bot1,
+            Bay_Fort_07__left1,
+            Bay_Fort_07__top1,
+            Bay_Fort_07__top2,
+            Bay_Fort_07__top3,
+            Bay_Fort_07__top4,
+            Bay_Fort_07__top5,
+            Bay_Fort_07__top6,
+            Bay_Fort_07__top7,
+            Bay_Fort_07__top8,
+            Bay_Fort_07__top9,
+            Bay_Fort_07__top10,
+            Bay_Fort_07__top11,
+        ]),
+    };
+    public static RoomData Bay_Fort_08 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_08,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_08__bot1,
+            Bay_Fort_08__door_memoryEnd,
+            Bay_Fort_08__left1,
+            Bay_Fort_08__top1,
+        ]),
+    };
+    public static RoomData Bay_Fort_09 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_09,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_09__left1,
+            Bay_Fort_09__right1,
+        ]),
+    };
+    public static RoomData Bay_Fort_10 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_10,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_10__bot1,
+            Bay_Fort_10__bot2,
+            Bay_Fort_10__bot3,
+            Bay_Fort_10__bot4,
+            Bay_Fort_10__bot5,
+            Bay_Fort_10__bot6,
+            Bay_Fort_10__bot7,
+            Bay_Fort_10__bot8,
+            Bay_Fort_10__bot9,
+            Bay_Fort_10__bot10,
+            Bay_Fort_10__bot11,
+            Bay_Fort_10__left1,
+            Bay_Fort_10__left2,
+            Bay_Fort_10__left3,
+            Bay_Fort_10__left4,
+        ]),
+    };
+    public static RoomData Bay_Fort_11 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_11,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_11__left1,
+            Bay_Fort_11__left2,
+            Bay_Fort_11__top1,
+        ]),
+    };
+    public static RoomData Bay_Fort_12 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_12,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_12__left1,
+            Bay_Fort_12__right1,
+        ]),
+    };
+    public static RoomData Bay_Fort_13 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_13,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_13__right1,
+            Bay_Fort_13__top1,
+        ]),
+    };
+    public static RoomData Bay_Fort_14 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_14,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_14__right1,
+        ]),
+    };
+    public static RoomData Bay_Fort_15 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_15,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_15__bot1,
+        ]),
+    };
+    public static RoomData Bay_Fort_Sub { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Fort_Sub,
+        MapZone = MapZone.BAY_FORT,
+        MapArea = MapAreaNames.Scourer_s_Fort,
+        TitledArea = TitledAreaNames.Scourer_s_Fort,
+        Gates = new([
+            Bay_Fort_Sub__top1,
+        ]),
+    };
+    public static RoomData Bay_House { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_House,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_House__door_wakeOnGround,
+            Bay_House__right1,
+        ]),
+    };
+    public static RoomData Bay_Island { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Gamorga,
+        TitledArea = TitledAreaNames.Gamorga,
+        Gates = new([
+            Bay_Island__bot1,
+            Bay_Island__bot_sub,
+            Bay_Island__door1,
+            Bay_Island__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Island_Basement { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Basement,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Gamorga,
+        TitledArea = TitledAreaNames.Gamorga,
+        Gates = new([
+            Bay_Island_Basement__left2,
+            Bay_Island_Basement__top1,
+        ]),
+    };
+    public static RoomData Bay_Island_Basement_03 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Basement_03,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Gamorga,
+        TitledArea = TitledAreaNames.Gamorga,
+        Gates = new([
+            Bay_Island_Basement_03__bot_sub,
+            Bay_Island_Basement_03__right2,
+        ]),
+    };
+    public static RoomData Bay_Island_Clam { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Clam,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.Clambite_Cove,
+        Gates = new([
+            Bay_Island_Clam__bot_sub,
+            Bay_Island_Clam__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Island_Lab { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Lab,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Gamorga,
+        TitledArea = TitledAreaNames.Gamorga,
+        Gates = new([
+            Bay_Island_Lab__left1,
+        ]),
+    };
+    public static RoomData Bay_Island_Pillars { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Pillars,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.The_Pillars,
+        Gates = new([
+            Bay_Island_Pillars__bot_sub,
+            Bay_Island_Pillars__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Island_Tavern { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Tavern,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.The_Salty_Shell,
+        Gates = new([
+            Bay_Island_Tavern__bot_sub,
+            Bay_Island_Tavern__door1,
+            Bay_Island_Tavern__door2,
+            Bay_Island_Tavern__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Island_Tavern_Interior { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Tavern_Interior,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.The_Salty_Shell,
+        Gates = new([
+            Bay_Island_Tavern_Interior__left1,
+            Bay_Island_Tavern_Interior__left2,
+        ]),
+    };
+    public static RoomData Bay_Island_Test { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Test,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.Sharpshoal_Reef,
+        Gates = new([
+            Bay_Island_Test__bot_sub,
+            Bay_Island_Test__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Island_Twins { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Island_Twins,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.Twin_Isles,
+        Gates = new([
+            Bay_Island_Twins__bot_sub,
+            Bay_Island_Twins__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Mansion { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Mansion,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Saltbreak_Manor,
+        TitledArea = TitledAreaNames.Saltbreak_Manor,
+        Gates = new([
+            Bay_Mansion__bot1,
+            Bay_Mansion__bot_sub,
+            Bay_Mansion__door_arriveByBoat,
+            Bay_Mansion__left1,
+            Bay_Mansion__left2,
+            Bay_Mansion__right1,
+            Bay_Mansion__right2,
+            Bay_Mansion__right3,
+            Bay_Mansion__right4,
+        ]),
+    };
+    public static RoomData Bay_Mansion_Basement { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Mansion_Basement,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Saltbreak_Manor,
+        TitledArea = TitledAreaNames.Saltbreak_Manor,
+        Gates = new([
+            Bay_Mansion_Basement__top1,
+        ]),
+    };
+    public static RoomData Bay_Mansion_Interior { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Mansion_Interior,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Saltbreak_Manor,
+        TitledArea = TitledAreaNames.Saltbreak_Manor,
+        Gates = new([
+            Bay_Mansion_Interior__bot1,
+            Bay_Mansion_Interior__left1,
+            Bay_Mansion_Interior__left2,
+            Bay_Mansion_Interior__right1,
+            Bay_Mansion_Interior__top1,
+        ]),
+    };
+    public static RoomData Bay_Mansion_Interior_top { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Mansion_Interior_top,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Saltbreak_Manor,
+        TitledArea = TitledAreaNames.Saltbreak_Manor,
+        Gates = new([
+            Bay_Mansion_Interior_top__bot1,
+            Bay_Mansion_Interior_top__left1,
+            Bay_Mansion_Interior_top__left2,
+            Bay_Mansion_Interior_top__right1,
+            Bay_Mansion_Interior_top__top1,
+        ]),
+    };
+    public static RoomData Bay_Open_Sea { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Open_Sea,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([Bay_Open_Sea__door_startGame]),
+    };
+    public static RoomData Bay_Pirate_Intro { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Pirate_Intro,
+        MapZone = MapZone.PHARLOOM_BAY,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_Pirate_Intro__bot1,
+            Bay_Pirate_Intro__door_wakeTiedUp,
+        ]),
+    };
+    public static RoomData Bay_Raft { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Raft,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.Reeler_s_Raft,
+        Gates = new([
+            Bay_Raft__bot_sub,
+            Bay_Raft__door_arriveByBoat,
+        ]),
+    };
+    public static RoomData Bay_Ship_01 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_01,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_01__bot1,
+            Bay_Ship_01__left1,
+            Bay_Ship_01__top1,
+        ]),
+    };
+    public static RoomData Bay_Ship_02 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_02,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_02__left1,
+            Bay_Ship_02__left2,
+            Bay_Ship_02__left3,
+            Bay_Ship_02__right1,
+            Bay_Ship_02__right2,
+            Bay_Ship_02__right3,
+            Bay_Ship_02__right4,
+        ]),
+    };
+    public static RoomData Bay_Ship_03 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_03,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_03__right1,
+        ]),
+    };
+    public static RoomData Bay_Ship_04 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_04,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_04__left1,
+            Bay_Ship_04__left2,
+            Bay_Ship_04__right1,
+            Bay_Ship_04__right2,
+        ]),
+    };
+    public static RoomData Bay_Ship_05 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_05,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_05__left1,
+            Bay_Ship_05__left2,
+            Bay_Ship_05__left3,
+            Bay_Ship_05__left4,
+            Bay_Ship_05__top1,
+        ]),
+    };
+    public static RoomData Bay_Ship_06 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_06,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_06__left1,
+            Bay_Ship_06__right1,
+        ]),
+    };
+    public static RoomData Bay_Ship_07 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_07,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_07__right1,
+            Bay_Ship_07__top1,
+        ]),
+    };
+    public static RoomData Bay_Ship_08 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_08,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_08__bot1,
+            Bay_Ship_08__right1,
+        ]),
+    };
+    public static RoomData Bay_Ship_09 { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_09,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_09__right1,
+        ]),
+    };
+    public static RoomData Bay_Ship_Escape { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Ship_Escape,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Dauntilus,
+        TitledArea = TitledAreaNames.The_Dauntilus,
+        Gates = new([
+            Bay_Ship_Escape__bot1,
+            Bay_Ship_Escape__door_escape,
+        ]),
+    };
+    public static RoomData Bay_Shop { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Shop,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.Pharloom_Bay,
+        TitledArea = TitledAreaNames.Pharloom_Bay,
+        Gates = new([
+            Bay_Shop__left1,
+        ]),
+    };
+    public static RoomData Bay_Submersible { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Submersible,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.Unknown,
+        Gates = new([
+            Bay_Submersible__top1,
+        ]),
+    };
+    public static RoomData Bay_Treasure_Island { get; } = new RoomData
+    {
+        Name = SceneNames.Bay_Treasure_Island,
+        MapZone = MapZone.UNDERSEA,
+        MapArea = MapAreaNames.The_Isles,
+        TitledArea = TitledAreaNames.Hatchery_Rock,
+        Gates = new([
+            Bay_Treasure_Island__bot_sub,
+            Bay_Treasure_Island__door_arrive,
         ]),
     };
     public static RoomData Bellshrine { get; } = new RoomData
@@ -4624,6 +5459,7 @@ public static class BaseRoomList
         TitledArea = TitledAreaNames.Bilewater,
         Gates = new([
             Shadow_23__left1,
+            Shadow_23__right1,
         ]),
     };
     public static RoomData Shadow_24 { get; } = new RoomData
