@@ -631,8 +631,8 @@ public static class BaseRoomList
             Bay_01__door1,
             Bay_01__door2,
             Bay_01__door_arriveAtBay,
-            Bay_01__door_arriveAtBay_BlueIslandReady,
-            Bay_01__door_arriveByBoat,
+            //Bay_01__door_arriveAtBay_BlueIslandReady,
+            //Bay_01__door_arriveByBoat,
             Bay_01__left1,
             Bay_01__top1,
             Bay_01__top2,
@@ -827,7 +827,7 @@ public static class BaseRoomList
         MapArea = MapAreaNames.Drowned_Depths,
         TitledArea = TitledAreaNames.Drowned_Depths,
         Gates = new([
-            Bay_Cave_10__left1,
+            //Bay_Cave_10__left1,
             Bay_Cave_10__right1,
         ]),
     };
@@ -1169,7 +1169,7 @@ public static class BaseRoomList
         TitledArea = TitledAreaNames.The_Pillars,
         Gates = new([
             Bay_Island_Pillars__bot_sub,
-            Bay_Island_Pillars__door_arriveByBoat,
+            //Bay_Island_Pillars__door_arriveByBoat,
         ]),
     };
     public static RoomData Bay_Island_Tavern { get; } = new RoomData
@@ -1289,7 +1289,7 @@ public static class BaseRoomList
         MapArea = MapAreaNames.Pharloom_Bay,
         TitledArea = TitledAreaNames.Pharloom_Bay,
         Gates = new([
-            Bay_Pirate_Intro__bot1,
+            //Bay_Pirate_Intro__bot1,
             Bay_Pirate_Intro__door_wakeTiedUp,
         ]),
     };
@@ -1419,7 +1419,7 @@ public static class BaseRoomList
         MapArea = MapAreaNames.The_Dauntilus,
         TitledArea = TitledAreaNames.The_Dauntilus,
         Gates = new([
-            Bay_Ship_Escape__bot1,
+            //Bay_Ship_Escape__bot1,
             Bay_Ship_Escape__door_escape,
         ]),
     };

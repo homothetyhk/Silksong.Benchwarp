@@ -152,7 +152,13 @@ public static class BaseGateList
     public static DoorData Aqueduct_05__door_caravanTravelEnd { get; } = new(new(Aqueduct_05, door_caravanTravelEnd));
     public static DoorData Aqueduct_05__door2 { get; } = new(new(Aqueduct_05, door2), new(Room_Caravan_Spa, left1), null);
     public static DoorData Aqueduct_05__left1 { get; } = new(new(Aqueduct_05, left1), new(Aqueduct_03, right1));
-    public static DoorData Aqueduct_05__right1 { get; } = new(new(Aqueduct_05, right1), new(Bay_05, left1));
+    public static DoorData Aqueduct_05__right1 { get; } = new(new(Aqueduct_05, right1), new(Bay_05, left1)) // Need to handle Craftmetal shiny drop in ItemChanger
+    {
+        Obstacles = new ([
+            new ObstacleInfo("tool_metal_deposit scene/tool_metal_deposit", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("tool_metal_deposit scene/Breakable Wall", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
+        ])
+    };
     public static DoorData Aqueduct_06__bot1 { get; } = new(new(Aqueduct_06, bot1), new(Aqueduct_03, top1));
     public static DoorData Aqueduct_06__left1 { get; } = new(new(Aqueduct_06, left1), new(Bellway_Aqueduct, right1));
     public static DoorData Aqueduct_06__left2 { get; } = new(new(Aqueduct_06, left2), new(Aqueduct_08, right1));
@@ -261,8 +267,8 @@ public static class BaseGateList
     public static DoorData Aspid_01__right3 { get; } = new(new(Aspid_01, right3), new(Mosstown_02, left1))
     {
         Obstacles = new([
-                new ObstacleInfo("one way break from moss", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Mosstown_02, "Breakable Wall")),
-            ]),
+            new ObstacleInfo("one way break from moss", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Mosstown_02, "Breakable Wall")),
+        ]),
     };
     public static DoorData Aspid_01__right4 { get; } = new(new(Aspid_01, right4), new(Bone_11, left1));
     public static DoorData Aspid_01__top1 { get; } = new(new(Aspid_01, top1), new(Coral_19, bot1), null);
@@ -272,12 +278,19 @@ public static class BaseGateList
     public static DoorData Aspid_01__top5 { get; } = new(new(Aspid_01, top5), new(Coral_19, bot5), null);
     public static DoorData Aspid_01__top6 { get; } = new(new(Aspid_01, top6), new(Coral_19, bot6), null);
     public static DoorData Aspid_01__top7 { get; } = new(new(Aspid_01, top7), new(Coral_19, bot7), null);
-    public static DoorData Bay_01__bot_sub { get; } = new(new(Bay_01, bot_sub), null, new(Bay_Submersible, top1));  // TODO: Falls OOB without sub.
+    public static DoorData Bay_01__bot_sub { get; } = new(new(Bay_01, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry)
+        ])
+    };
     public static DoorData Bay_01__door1 { get; } = new(new(Bay_01, door1), new(Bay_Shop, left1));
     public static DoorData Bay_01__door2 { get; } = new(new(Bay_01, door2), new(Bay_House, right1));
     public static DoorData Bay_01__door_arriveAtBay { get; } = new(new(Bay_01, door_arriveAtBay));
-    public static DoorData Bay_01__door_arriveAtBay_BlueIslandReady { get; } = new(new(Bay_01, door_arriveAtBay_BlueIslandReady));
-    public static DoorData Bay_01__door_arriveByBoat { get; } = new(new(Bay_01, door_arriveByBoat));
+    // No difference to Bay_01__door_arriveAtBay
+    //public static DoorData Bay_01__door_arriveAtBay_BlueIslandReady { get; } = new(new(Bay_01, door_arriveAtBay_BlueIslandReady));
+    // Seems unused
+    //public static DoorData Bay_01__door_arriveByBoat { get; } = new(new(Bay_01, door_arriveByBoat));
     public static DoorData Bay_01__left1 { get; } = new(new(Bay_01, left1), new(Bay_03, right1));
     public static DoorData Bay_01__top1 { get; } = new(new(Bay_01, top1), new(Bay_02, bot1));
     public static DoorData Bay_01__top2 { get; } = new(new(Bay_01, top2), new(Bay_02, bot2));
@@ -296,19 +309,57 @@ public static class BaseGateList
     public static DoorData Bay_02__bot7 { get; } = new(new(Bay_02, bot7), new(Bay_01, top7));
     public static DoorData Bay_02__bot8 { get; } = new(new(Bay_02, bot8), new(Bay_01, top8));
     public static DoorData Bay_02__bot9 { get; } = new(new(Bay_02, bot9), new(Bay_01, top9), new(Bay_01, top8));
-    public static DoorData Bay_02__left1 { get; } = new(new(Bay_02, left1), new(Bay_06, right1));
+    public static DoorData Bay_02__left1 { get; } = new(new(Bay_02, left1), new(Bay_06, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Breakable Wall", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
+        ])
+    };
     public static DoorData Bay_02__top1 { get; } = new(new(Bay_02, top1), new(Bay_05, bot1));
     public static DoorData Bay_03__left1 { get; } = new(new(Bay_03, left1), new(Bay_04, right1));
     public static DoorData Bay_03__right1 { get; } = new(new(Bay_03, right1), new(Bay_01, left1));
-    public static DoorData Bay_04__left1 { get; } = new(new(Bay_04, left1), new(Shadow_23, right1));  // TODO: Blocked by breakable wall
+    public static DoorData Bay_04__left1 { get; } = new(new(Bay_04, left1), new(Shadow_23, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("One Way Wall", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "BayReturnOnewayWall"))
+        ])
+    };
     public static DoorData Bay_04__right1 { get; } = new(new(Bay_04, right1), new(Bay_03, left1));
-    public static DoorData Bay_05__bot1 { get; } = new(new(Bay_05, bot1), new(Bay_02, top1));  // TODO: Masking.
+    public static DoorData Bay_05__bot1 { get; } = new(new(Bay_05, bot1), new(Bay_02, top1))
+    {
+        Obstacles = new ([
+            // Uncovers path all the way to the top of the scene. Subject to change
+            new ObstacleInfo("Collapser Small (2)", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new UnmaskerInfo("Breakable Wall (1)/Masks", null),
+            new ObstacleInfo("Breakable Wall (1)", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("Breakable Wall CamLock Control", ObstacleType.Other, ObstacleSeverity.LimitsVisibility),
+            new ObstacleInfo("Breakable Wall (1)", ObstacleType.Other, ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("Breakable Wall", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("Collapser Small", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("Collapser Small (1)", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
+        ])
+    };
     public static DoorData Bay_05__left1 { get; } = new(new(Bay_05, left1), new(Aqueduct_05, right1));
     public static DoorData Bay_06__right1 { get; } = new(new(Bay_06, right1), new(Bay_02, left1));
     // public static DoorData Bay_Armada__bot1 { get; } = new(new(Bay_Armada, bot1));  // Vestigial.
-    public static DoorData Bay_Armada__bot2 { get; } = new(new(Bay_Armada, bot2), null, new(Bay_Ship_01, top1));
-    public static DoorData Bay_Armada__bot_sub { get; } = new(new(Bay_Armada, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Cave_01__bot_sub { get; } = new(new(Bay_Cave_01, bot_sub), null, new(Bay_Submersible, top1));
+    public static DoorData Bay_Armada__bot2 { get; } = new(new(Bay_Armada, bot2), null, new(Bay_Ship_01, top1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Ship_Hatch", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Armada__bot_sub { get; } = new(new(Bay_Armada, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent fast flow/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry)
+        ])
+    };
+    public static DoorData Bay_Cave_01__bot_sub { get; } = new(new(Bay_Cave_01, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Group/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry)
+        ])
+    };
     public static DoorData Bay_Cave_01__right1 { get; } = new(new(Bay_Cave_01, right1), new(Bay_Cave_09, left1));
     public static DoorData Bay_Cave_02__left1 { get; } = new(new(Bay_Cave_02, left1), new(Bay_Cave_05, right1));
     public static DoorData Bay_Cave_02__right1 { get; } = new(new(Bay_Cave_02, right1), new(Bay_Cave_11, left1));
@@ -318,27 +369,71 @@ public static class BaseGateList
     public static DoorData Bay_Cave_04__right1 { get; } = new(new(Bay_Cave_04, right1), new(Bay_Cave_12, left1));
     public static DoorData Bay_Cave_04__top1 { get; } = new(new(Bay_Cave_04, top1), new(Bay_Cave_05, bot1));
     public static DoorData Bay_Cave_05__bot1 { get; } = new(new(Bay_Cave_05, bot1), new(Bay_Cave_04, top1));
-    public static DoorData Bay_Cave_05__left1 { get; } = new(new(Bay_Cave_05, left1), new(Bay_Cave_06, right2));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Cave_05__left1 { get; } = new(new(Bay_Cave_05, left1), new(Bay_Cave_06, right2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Breakable Wall (1)", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "BayCave05BreakWall"))
+        ])
+    };
     public static DoorData Bay_Cave_05__right1 { get; } = new(new(Bay_Cave_05, right1), new(Bay_Cave_02, left1));
     public static DoorData Bay_Cave_06__left1 { get; } = new(new(Bay_Cave_06, left1), new(Bay_Cave_03, right1));
     public static DoorData Bay_Cave_06__right1 { get; } = new(new(Bay_Cave_06, right1), new(Bay_Cave_09, left2));
-    public static DoorData Bay_Cave_06__right2 { get; } = new(new(Bay_Cave_06, right2), new(Bay_Cave_05, left1));  // TODO: Blocked by breakable wall.
-    public static DoorData Bay_Cave_06__right3 { get; } = new(new(Bay_Cave_06, right3), new(Bay_Cave_Sub, left1));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Cave_06__right2 { get; } = new(new(Bay_Cave_06, right2), new(Bay_Cave_05, left1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("bay_cave_05_break wall (1)", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Cave_05, "BayCave05BreakWall"))
+        ])
+    };
+    public static DoorData Bay_Cave_06__right3 { get; } = new(new(Bay_Cave_06, right3), new(Bay_Cave_Sub, left1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("plank_wall_cluster_ship_pipes (2)", ObstacleType.TwoWayBreakable, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Cave_Sub, "BayCaveSubOneWayWall"))
+        ])
+    };
     public static DoorData Bay_Cave_07__left1 { get; } = new(new(Bay_Cave_07, left1), new(Bay_Cave_12, right1));
     public static DoorData Bay_Cave_08__right1 { get; } = new(new(Bay_Cave_08, right1), new(Bay_Cave_03, left1));
     public static DoorData Bay_Cave_09__left1 { get; } = new(new(Bay_Cave_09, left1), new(Bay_Cave_01, right1));
     public static DoorData Bay_Cave_09__left2 { get; } = new(new(Bay_Cave_09, left2), new(Bay_Cave_06, right1));
-    public static DoorData Bay_Cave_10__left1 { get; } = new(new(Bay_Cave_10, left1), null, new(Bay_Cave_10, right1));  // TODO: Masking issue, maybe wall too.
+    //public static DoorData Bay_Cave_10__left1 { get; } = new(new(Bay_Cave_10, left1), null, new(Bay_Cave_10, right1));
     public static DoorData Bay_Cave_10__right1 { get; } = new(new(Bay_Cave_10, right1), new(Bay_Cave_12, left2));
     public static DoorData Bay_Cave_11__left1 { get; } = new(new(Bay_Cave_11, left1), new(Bay_Cave_02, right1));
     public static DoorData Bay_Cave_12__left1 { get; } = new(new(Bay_Cave_12, left1), new(Bay_Cave_04, right1));
-    public static DoorData Bay_Cave_12__left2 { get; } = new(new(Bay_Cave_12, left2), new(Bay_Cave_10, right1));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Cave_12__left2 { get; } = new(new(Bay_Cave_12, left2), new(Bay_Cave_10, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Breakable Wall", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
+        ])
+    };
     public static DoorData Bay_Cave_12__right1 { get; } = new(new(Bay_Cave_12, right1), new(Bay_Cave_07, left1));
-    public static DoorData Bay_Cave_Sub__left1 { get; } = new(new(Bay_Cave_Sub, left1), new(Bay_Cave_06, right3));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Cave_Sub__left1 { get; } = new(new(Bay_Cave_Sub, left1), new(Bay_Cave_06, right3))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("plank_wall_cluster_ship_pipes (2)", ObstacleType.TwoWayBreakable, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "BayCaveSubOneWayWall"))
+        ])
+    };
     public static DoorData Bay_Cave_Sub__top1 { get; } = new(new(Bay_Cave_Sub, top1), new(Bay_Cave_04, bot1));
-    public static DoorData Bay_Fort_01__bot_sub { get; } = new(new(Bay_Fort_01, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Fort_01__door_arriveByBoat { get; } = new(new(Bay_Fort_01, door_arriveByBoat));
-    public static DoorData Bay_Fort_01__right1 { get; } = new(new(Bay_Fort_01, right1), new(Bay_Fort_02, left2));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Fort_01__bot_sub { get; } = new(new(Bay_Fort_01, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Fort_01__door_arriveByBoat { get; } = new(new(Bay_Fort_01, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Fort_01__right1 { get; } = new(new(Bay_Fort_01, right1), new(Bay_Fort_02, left2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("plank_wall_cluster_swamp", ObstacleType.TwoWayBreakable, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "FortEntranceBreakWall"))
+        ])
+    };
     public static DoorData Bay_Fort_01__top1 { get; } = new(new(Bay_Fort_01, top1), new(Bay_Fort_06, bot1));
     public static DoorData Bay_Fort_01__top2 { get; } = new(new(Bay_Fort_01, top2), null, new(Bay_Fort_06, bot2));
     public static DoorData Bay_Fort_01__top3 { get; } = new(new(Bay_Fort_01, top3), null, new(Bay_Fort_06, bot3));
@@ -351,14 +446,26 @@ public static class BaseGateList
     public static DoorData Bay_Fort_01__top10 { get; } = new(new(Bay_Fort_01, top10), new(Bay_Fort_06, bot10), new(Bay_Fort_10, bot7));
     public static DoorData Bay_Fort_01__top11 { get; } = new(new(Bay_Fort_01, top11), new(Bay_Fort_06, bot11));
     public static DoorData Bay_Fort_02__left1 { get; } = new(new(Bay_Fort_02, left1), new(Bay_Fort_06, right3));
-    public static DoorData Bay_Fort_02__left2 { get; } = new(new(Bay_Fort_02, left2), new(Bay_Fort_01, right1));  // TODO: Blocked by breakable wall. (funny)
+    public static DoorData Bay_Fort_02__left2 { get; } = new(new(Bay_Fort_02, left2), new(Bay_Fort_01, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("plank_wall_cluster_swamp", ObstacleType.TwoWayBreakable, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Fort_01, "FortEntranceBreakWall"))
+        ])
+    };
     public static DoorData Bay_Fort_02__right1 { get; } = new(new(Bay_Fort_02, right1), new(Bay_Fort_03, left1));
     public static DoorData Bay_Fort_03__left1 { get; } = new(new(Bay_Fort_03, left1), new(Bay_Fort_02, right1));
     public static DoorData Bay_Fort_03__right1 { get; } = new(new(Bay_Fort_03, right1), new(Bay_Fort_04, left1));
     public static DoorData Bay_Fort_03__right2 { get; } = new(new(Bay_Fort_03, right2), new(Bay_Fort_09, left1));
     public static DoorData Bay_Fort_03__right3 { get; } = new(new(Bay_Fort_03, right3), new(Bay_Fort_07, left1));
     public static DoorData Bay_Fort_03__right4 { get; } = new(new(Bay_Fort_03, right4), new(Bay_Fort_11, left1));
-    public static DoorData Bay_Fort_03__right5 { get; } = new(new(Bay_Fort_03, right5), new(Bay_Fort_11, left2));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Fort_03__right5 { get; } = new(new(Bay_Fort_03, right5), new(Bay_Fort_11, left2))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<PersistentBoolItem>("one way wall exit", false, ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Fort_11, "FortStoreroomBreakWall")),
+            new GameObjectActiveObstacleInfo("one way wall exit/pre", false, ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility),
+            new GameObjectActiveObstacleInfo("one way wall exit/post", true, ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Fort_04__bot1 { get; } = new(new(Bay_Fort_04, bot1), new(Bay_Fort_11, top1));
     public static DoorData Bay_Fort_04__left1 { get; } = new(new(Bay_Fort_04, left1), new(Bay_Fort_03, right1));
     public static DoorData Bay_Fort_05__left1 { get; } = new(new(Bay_Fort_05, left1), new(Bay_Fort_06, right2));
@@ -377,7 +484,12 @@ public static class BaseGateList
     public static DoorData Bay_Fort_06__right1 { get; } = new(new(Bay_Fort_06, right1), new(Bay_Fort_12, left1));
     public static DoorData Bay_Fort_06__right2 { get; } = new(new(Bay_Fort_06, right2), new(Bay_Fort_05, left1));
     public static DoorData Bay_Fort_06__right3 { get; } = new(new(Bay_Fort_06, right3), new(Bay_Fort_02, left1));
-    public static DoorData Bay_Fort_07__bot1 { get; } = new(new(Bay_Fort_07, bot1), new(Bay_Fort_Sub, top1));  // TODO: I think this disappears if you don't find it before the chase.
+    public static DoorData Bay_Fort_07__bot1 { get; } = new(new(Bay_Fort_07, bot1), new(Bay_Fort_Sub, top1))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Armada Vehicles", false, ObstacleType.ClosedAfterProgression, ObstacleSeverity.InterruptsEntry)
+        ])
+    };
     public static DoorData Bay_Fort_07__left1 { get; } = new(new(Bay_Fort_07, left1), new(Bay_Fort_03, right3));
     public static DoorData Bay_Fort_07__top1 { get; } = new(new(Bay_Fort_07, top1), new(Bay_Fort_10, bot1));
     public static DoorData Bay_Fort_07__top2 { get; } = new(new(Bay_Fort_07, top2), new(Bay_Fort_10, bot2));
@@ -389,11 +501,21 @@ public static class BaseGateList
     public static DoorData Bay_Fort_07__top8 { get; } = new(new(Bay_Fort_07, top8), new(Bay_Fort_10, bot8));
     public static DoorData Bay_Fort_07__top9 { get; } = new(new(Bay_Fort_07, top9), new(Bay_Fort_10, bot9));
     public static DoorData Bay_Fort_07__top10 { get; } = new(new(Bay_Fort_07, top10), new(Bay_Fort_10, bot10));
-    public static DoorData Bay_Fort_07__top11 { get; } = new(new(Bay_Fort_07, top11), new(Bay_Fort_10, bot11));  // TODO: Camera issue.
+    public static DoorData Bay_Fort_07__top11 { get; } = new(new(Bay_Fort_07, top11), new(Bay_Fort_10, bot11))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("ocean edge group/ocean edge right/right/CameraLockArea ocean edge right", ObstacleType.Other, ObstacleSeverity.LimitsVisibility)
+        ])
+    };
     public static DoorData Bay_Fort_08__bot1 { get; } = new(new(Bay_Fort_08, bot1), new(Bay_Fort_13, top1));
     public static DoorData Bay_Fort_08__door_memoryEnd { get; } = new(new(Bay_Fort_08, door_memoryEnd));
     public static DoorData Bay_Fort_08__left1 { get; } = new(new(Bay_Fort_08, left1), new(Bay_Fort_12, right1));
-    public static DoorData Bay_Fort_08__top1 { get; } = new(new(Bay_Fort_08, top1), new(Bay_Fort_15, bot1));  // TODO: Masking issue, kind of?
+    public static DoorData Bay_Fort_08__top1 { get; } = new(new(Bay_Fort_08, top1), new(Bay_Fort_15, bot1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("plank_wall_cluster_swamp (1)/Masks", ObstacleType.Mask, ObstacleSeverity.LimitsVisibility)
+        ])
+    };
     public static DoorData Bay_Fort_09__left1 { get; } = new(new(Bay_Fort_09, left1), new(Bay_Fort_03, right2));
     public static DoorData Bay_Fort_09__right1 { get; } = new(new(Bay_Fort_09, right1), new(Bay_Fort_10, left3));
     public static DoorData Bay_Fort_10__bot1 { get; } = new(new(Bay_Fort_10, bot1), new(Bay_Fort_07, top1));
@@ -406,99 +528,405 @@ public static class BaseGateList
     public static DoorData Bay_Fort_10__bot8 { get; } = new(new(Bay_Fort_10, bot8), new(Bay_Fort_07, top8));
     public static DoorData Bay_Fort_10__bot9 { get; } = new(new(Bay_Fort_10, bot9), new(Bay_Fort_07, top9));
     public static DoorData Bay_Fort_10__bot10 { get; } = new(new(Bay_Fort_10, bot10), new(Bay_Fort_07, top10));
-    public static DoorData Bay_Fort_10__bot11 { get; } = new(new(Bay_Fort_10, bot11), new(Bay_Fort_07, top11));
-    public static DoorData Bay_Fort_10__left1 { get; } = new(new(Bay_Fort_10, left1), new(Bay_Fort_13, right1));  // TODO: Blocked by breakable wall
+    public static DoorData Bay_Fort_10__bot11 { get; } = new(new(Bay_Fort_10, bot11), new(Bay_Fort_07, top11))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("ocean edge group/ocean edge right/right/CameraLockArea ocean edge right", ObstacleType.Other, ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Fort_10__left1 { get; } = new(new(Bay_Fort_10, left1), new(Bay_Fort_13, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("wood wall blocker", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Fort_13, "FortRoofBreakWall"))
+        ])
+    };
     public static DoorData Bay_Fort_10__left2 { get; } = new(new(Bay_Fort_10, left2), new(Bay_Fort_05, right1));
     public static DoorData Bay_Fort_10__left3 { get; } = new(new(Bay_Fort_10, left3), new(Bay_Fort_09, right1));
     public static DoorData Bay_Fort_10__left4 { get; } = new(new(Bay_Fort_10, left4), new(Bay_Fort_14, right1));
     public static DoorData Bay_Fort_11__left1 { get; } = new(new(Bay_Fort_11, left1), new(Bay_Fort_03, right4));
-    public static DoorData Bay_Fort_11__left2 { get; } = new(new(Bay_Fort_11, left2), new(Bay_Fort_03, right5));  // TODO: Light occlusion, may be fine.
+    public static DoorData Bay_Fort_11__left2 { get; } = new(new(Bay_Fort_11, left2), new(Bay_Fort_03, right5));
     public static DoorData Bay_Fort_11__top1 { get; } = new(new(Bay_Fort_11, top1), new(Bay_Fort_04, bot1));
     public static DoorData Bay_Fort_12__left1 { get; } = new(new(Bay_Fort_12, left1), new(Bay_Fort_06, right1));
     public static DoorData Bay_Fort_12__right1 { get; } = new(new(Bay_Fort_12, right1), new(Bay_Fort_08, left1));
-    public static DoorData Bay_Fort_13__right1 { get; } = new(new(Bay_Fort_13, right1), new(Bay_Fort_10, left1));  // TODO: Blocked by breakable wall
+    public static DoorData Bay_Fort_13__right1 { get; } = new(new(Bay_Fort_13, right1), new(Bay_Fort_10, left1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("plank_wall_cluster_swamp (1)", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "FortRoofBreakWall"))
+        ])
+    };
     public static DoorData Bay_Fort_13__top1 { get; } = new(new(Bay_Fort_13, top1), new(Bay_Fort_08, bot1));
     public static DoorData Bay_Fort_14__right1 { get; } = new(new(Bay_Fort_14, right1), new(Bay_Fort_10, left4));
     public static DoorData Bay_Fort_15__bot1 { get; } = new(new(Bay_Fort_15, bot1), new(Bay_Fort_08, top1));
     public static DoorData Bay_Fort_Sub__top1 { get; } = new(new(Bay_Fort_Sub, top1), new(Bay_Fort_07, bot1));
     public static DoorData Bay_House__door_wakeOnGround { get; } = new(new(Bay_House, door_wakeOnGround));
     public static DoorData Bay_House__right1 { get; } = new(new(Bay_House, right1), new(Bay_01, door2));
-    public static DoorData Bay_Island__bot1 { get; } = new(new(Bay_Island, bot1), new(Bay_Island_Basement, top1));  // TODO: Gate doesn't open.
-    public static DoorData Bay_Island__bot_sub { get; } = new(new(Bay_Island, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Island__door1 { get; } = new(new(Bay_Island, door1), new(Bay_Island_Lab, left1));  // TODO: Door doesn't open.
-    public static DoorData Bay_Island__door_arriveByBoat { get; } = new(new(Bay_Island, door_arriveByBoat));
+    public static DoorData Bay_Island__bot1 { get; } = new(new(Bay_Island, bot1), new(Bay_Island_Basement, top1))
+    {
+        Obstacles = new ([
+            new FsmEventObstacleInfo("bay_island_lock_mechanism", "Unlock", "START UNLOCKED", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "Interactable Parent"))
+        ])
+    };
+    public static DoorData Bay_Island__bot_sub { get; } = new(new(Bay_Island, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Island__door1 { get; } = new(new(Bay_Island, door1), new(Bay_Island_Lab, left1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("door_control", "Control", "Activated Check", "FINISHED", "Activated", ObstacleType.Other, ObstacleSeverity.LimitsExitAccess, new PersistentBoolSaveInfo())
+        ])
+    };
+    public static DoorData Bay_Island__door_arriveByBoat { get; } = new(new(Bay_Island, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Island_Basement__left2 { get; } = new(new(Bay_Island_Basement, left2), new(Bay_Island_Basement_03, right2));
     public static DoorData Bay_Island_Basement__top1 { get; } = new(new(Bay_Island_Basement, top1), new(Bay_Island, bot1));
     public static DoorData Bay_Island_Basement_03__bot_sub { get; } = new(new(Bay_Island_Basement_03, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Island_Basement_03__right2 { get; } = new(new(Bay_Island_Basement_03, right2), new(Bay_Island_Basement, left2));
-    public static DoorData Bay_Island_Clam__bot_sub { get; } = new(new(Bay_Island_Clam, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Island_Clam__door_arriveByBoat { get; } = new(new(Bay_Island_Clam, door_arriveByBoat));
+    public static DoorData Bay_Island_Basement_03__right2 { get; } = new(new(Bay_Island_Basement_03, right2), new(Bay_Island_Basement, left2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("CollapseWall BlueWhale Escape (6)", ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsExitAccess),
+            new ObstacleInfo("CollapseWall BlueWhale Escape (2)", ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsExitAccess)
+        ])
+    };
+    public static DoorData Bay_Island_Clam__bot_sub { get; } = new(new(Bay_Island_Clam, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Island_Clam__door_arriveByBoat { get; } = new(new(Bay_Island_Clam, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Island_Lab__left1 { get; } = new(new(Bay_Island_Lab, left1), new(Bay_Island, door1));
-    public static DoorData Bay_Island_Pillars__bot_sub { get; } = new(new(Bay_Island_Pillars, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Island_Pillars__door_arriveByBoat { get; } = new(new(Bay_Island_Pillars, door_arriveByBoat));
-    public static DoorData Bay_Island_Tavern__bot_sub { get; } = new(new(Bay_Island_Tavern, bot_sub), null, new(Bay_Submersible, top1));
+    public static DoorData Bay_Island_Pillars__bot_sub { get; } = new(new(Bay_Island_Pillars, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    // Unused
+    //public static DoorData Bay_Island_Pillars__door_arriveByBoat { get; } = new(new(Bay_Island_Pillars, door_arriveByBoat));
+    public static DoorData Bay_Island_Tavern__bot_sub { get; } = new(new(Bay_Island_Tavern, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Island_Tavern__door1 { get; } = new(new(Bay_Island_Tavern, door1), new(Bay_Island_Tavern_Interior, left1));
     public static DoorData Bay_Island_Tavern__door2 { get; } = new(new(Bay_Island_Tavern, door2), new(Bay_Island_Tavern_Interior, left2));
-    public static DoorData Bay_Island_Tavern__door_arriveByBoat { get; } = new(new(Bay_Island_Tavern, door_arriveByBoat));
+    public static DoorData Bay_Island_Tavern__door_arriveByBoat { get; } = new(new(Bay_Island_Tavern, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Island_Tavern_Interior__left1 { get; } = new(new(Bay_Island_Tavern_Interior, left1), new(Bay_Island_Tavern, door1));
     public static DoorData Bay_Island_Tavern_Interior__left2 { get; } = new(new(Bay_Island_Tavern_Interior, left2), new(Bay_Island_Tavern, door2));
-    public static DoorData Bay_Island_Test__bot_sub { get; } = new(new(Bay_Island_Test, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Island_Test__door_arriveByBoat { get; } = new(new(Bay_Island_Test, door_arriveByBoat));
-    public static DoorData Bay_Island_Twins__bot_sub { get; } = new(new(Bay_Island_Twins, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Island_Twins__door_arriveByBoat { get; } = new(new(Bay_Island_Twins, door_arriveByBoat));
+    public static DoorData Bay_Island_Test__bot_sub { get; } = new(new(Bay_Island_Test, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Island_Test__door_arriveByBoat { get; } = new(new(Bay_Island_Test, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Island_Twins__bot_sub { get; } = new(new(Bay_Island_Twins, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Island_Twins__door_arriveByBoat { get; } = new(new(Bay_Island_Twins, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Mansion__bot1 { get; } = new(new(Bay_Mansion, bot1), new(Bay_Mansion_Interior_top, top1));
-    public static DoorData Bay_Mansion__bot_sub { get; } = new(new(Bay_Mansion, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Mansion__door_arriveByBoat { get; } = new(new(Bay_Mansion, door_arriveByBoat));
+    public static DoorData Bay_Mansion__bot_sub { get; } = new(new(Bay_Mansion, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Mansion__door_arriveByBoat { get; } = new(new(Bay_Mansion, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Mansion__left1 { get; } = new(new(Bay_Mansion, left1), new(Bay_Mansion_Interior_top, right1));
-    public static DoorData Bay_Mansion__left2 { get; } = new(new(Bay_Mansion, left2), new(Bay_Mansion_Interior, right1));  // TODO: Blocked by breakable wall.
-    public static DoorData Bay_Mansion__right1 { get; } = new(new(Bay_Mansion, right1), new(Bay_Mansion_Interior_top, left1));  // TODO: Blocked by breakable wall.
+    public static DoorData Bay_Mansion__left2 { get; } = new(new(Bay_Mansion, left2), new(Bay_Mansion_Interior, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("One Way Wall", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
+        ])
+    };
+    public static DoorData Bay_Mansion__right1 { get; } = new(new(Bay_Mansion, right1), new(Bay_Mansion_Interior_top, left1))
+    {
+        Obstacles = new ([
+            new GameObjectActiveObstacleInfo("Breakable Window Arborium/Unbroken", false, ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "Breakable Window Arborium")),
+            new GameObjectActiveObstacleInfo("Breakable Window Arborium/Broken", true, ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Mansion__right2 { get; } = new(new(Bay_Mansion, right2), new(Bay_Mansion_Interior_top, left2));
-    public static DoorData Bay_Mansion__right3 { get; } = new(new(Bay_Mansion, right3), new(Bay_Mansion_Interior, left1));  // TODO: Blocked by breakable wall.
-    public static DoorData Bay_Mansion__right4 { get; } = new(new(Bay_Mansion, right4), new(Bay_Mansion_Interior, left2));  // TODO: Blocked by door.
+    public static DoorData Bay_Mansion__right3 { get; } = new(new(Bay_Mansion, right3), new(Bay_Mansion_Interior, left1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Secret_Wall", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Mansion_Interior, "ReelbugRoomOneWay"))
+        ])
+    };
+    public static DoorData Bay_Mansion__right4 { get; } = new(new(Bay_Mansion, right4), new(Bay_Mansion_Interior, left2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("bot_gate", ObstacleType.OneWayMechanismExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Mansion_Interior, "Hornet_pressure_plate_small_persistent Left Gate"))
+        ])
+    };
     public static DoorData Bay_Mansion_Basement__top1 { get; } = new(new(Bay_Mansion_Basement, top1), new(Bay_Mansion_Interior, bot1));
     public static DoorData Bay_Mansion_Interior__bot1 { get; } = new(new(Bay_Mansion_Interior, bot1), new(Bay_Mansion_Basement, top1));
-    public static DoorData Bay_Mansion_Interior__left1 { get; } = new(new(Bay_Mansion_Interior, left1), new(Bay_Mansion, right3));  // TODO: Blocked by breakable wall.
-    public static DoorData Bay_Mansion_Interior__left2 { get; } = new(new(Bay_Mansion_Interior, left2), new(Bay_Mansion, right4));  // TODO: Blocked by door (funny)
+    public static DoorData Bay_Mansion_Interior__left1 { get; } = new(new(Bay_Mansion_Interior, left1), new(Bay_Mansion, right3))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("One Way Wall", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "ReelbugRoomOneWay"))
+        ])
+    };
+    public static DoorData Bay_Mansion_Interior__left2 { get; } = new(new(Bay_Mansion_Interior, left2), new(Bay_Mansion, right4))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("bay_mansion_lower_gate", ObstacleType.OneWayMechanismEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "Hornet_pressure_plate_small_persistent Left Gate")),
+            new ObstacleInfo("Hornet_pressure_plate_small_persistent Left Gate/plate", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Mansion_Interior__right1 { get; } = new(new(Bay_Mansion_Interior, right1), new(Bay_Mansion, left2));
-    public static DoorData Bay_Mansion_Interior__top1 { get; } = new(new(Bay_Mansion_Interior, top1), new(Bay_Mansion_Interior_top, bot1));  // TODO: Blocked by mechanism.
-    public static DoorData Bay_Mansion_Interior_top__bot1 { get; } = new(new(Bay_Mansion_Interior_top, bot1), new(Bay_Mansion_Interior, top1));  // TODO: Gate doesn't open.
+    public static DoorData Bay_Mansion_Interior__top1 { get; } = new(new(Bay_Mansion_Interior, top1), new(Bay_Mansion_Interior_top, bot1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/terrain collider", ObstacleType.OneWayMechanismEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(ID: "Hornet_pressure_plate_small_persistent Top Door")),
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/gate_left_pivot", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/gate_left_fg_pivot", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/gate_left_fg_fg_pivot", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/gate_right_pivot", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/gate_right_fg_pivot", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("bay_mansion_gates_trapdoor_bot/gate_right_fg_fg_pivot", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("Hornet_pressure_plate_small_persistent Top Door/plate", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new BehaviourObstacleInfo<BoxCollider2D>("Hornet_pressure_plate_small_persistent Top Door", false, ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Mansion_Interior_top__bot1 { get; } = new(new(Bay_Mansion_Interior_top, bot1), new(Bay_Mansion_Interior, top1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("bot_door_closed", ObstacleType.OneWayMechanismExit, ObstacleSeverity.LimitsExitAccess, new PersistentBoolSaveInfo(ID: "Hornet_pressure_plate_small_persistent Top Door"))
+        ])
+    };
     public static DoorData Bay_Mansion_Interior_top__left1 { get; } = new(new(Bay_Mansion_Interior_top, left1), new(Bay_Mansion, right1));
     public static DoorData Bay_Mansion_Interior_top__left2 { get; } = new(new(Bay_Mansion_Interior_top, left2), new(Bay_Mansion, right2));
     public static DoorData Bay_Mansion_Interior_top__right1 { get; } = new(new(Bay_Mansion_Interior_top, right1), new(Bay_Mansion, left1));
     public static DoorData Bay_Mansion_Interior_top__top1 { get; } = new(new(Bay_Mansion_Interior_top, top1), new(Bay_Mansion, bot1));
     public static DoorData Bay_Open_Sea__door_startGame { get; } = new(new(Bay_Open_Sea, door_startGame));
-    public static DoorData Bay_Pirate_Intro__bot1 { get; } = new(new(Bay_Pirate_Intro, bot1));
+    //public static DoorData Bay_Pirate_Intro__bot1 { get; } = new(new(Bay_Pirate_Intro, bot1));
     public static DoorData Bay_Pirate_Intro__door_wakeTiedUp { get; } = new(new(Bay_Pirate_Intro, door_wakeTiedUp));
-    public static DoorData Bay_Raft__bot_sub { get; } = new(new(Bay_Raft, bot_sub), null, new(Bay_Submersible, top1));
-    public static DoorData Bay_Raft__door_arriveByBoat { get; } = new(new(Bay_Raft, door_arriveByBoat));
-    public static DoorData Bay_Ship_01__bot1 { get; } = new(new(Bay_Ship_01, bot1), new(Bay_Ship_05, top1));
+    public static DoorData Bay_Raft__bot_sub { get; } = new(new(Bay_Raft, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Raft__door_arriveByBoat { get; } = new(new(Bay_Raft, door_arriveByBoat))
+    {
+        Obstacles = new ([
+            new BehaviourObstacleInfo<DeactivateIfPlayerdataTrue>("Ocean Parent/Ocean Set Parent/bay_travel_boat", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new GameObjectActiveObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new TransitionObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat/scaleable folder/art/states/travel/door_arriveByBoat", true, ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Ocean Parent/submersible_outer", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Ship_01__bot1 { get; } = new(new(Bay_Ship_01, bot1), new(Bay_Ship_05, top1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Scene Control/Initial/Scenery/vent cap", ObstacleType.OpenAfterProgression, ObstacleSeverity.LimitsExitAccess),
+            new BehaviourObstacleInfo<BoxCollider2D>("Base/bot1", true, ObstacleType.Other, ObstacleSeverity.LimitsExitAccess)
+        ])
+    };
     public static DoorData Bay_Ship_01__left1 { get; } = new(new(Bay_Ship_01, left1), new(Bay_Ship_02, right1));
-    public static DoorData Bay_Ship_01__top1 { get; } = new(new(Bay_Ship_01, top1), new(Bay_Armada, bot2), null);
-    public static DoorData Bay_Ship_02__left1 { get; } = new(new(Bay_Ship_02, left1), new(Bay_Ship_03, right1));
-    public static DoorData Bay_Ship_02__left2 { get; } = new(new(Bay_Ship_02, left2), new(Bay_Ship_08, right1));  // TODO: Blocked by breakable wall / mechanism.
-    public static DoorData Bay_Ship_02__left3 { get; } = new(new(Bay_Ship_02, left3), new(Bay_Ship_07, right1));  // TODO: Masking issue.
+    public static DoorData Bay_Ship_01__top1 { get; } = new(new(Bay_Ship_01, top1), new(Bay_Armada, bot2), null)
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_02__left1 { get; } = new(new(Bay_Ship_02, left1), new(Bay_Ship_03, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Scene Control/Escape/plank_wall_cluster_ship_pipes (2)", ObstacleType.Mask, ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_02__left2 { get; } = new(new(Bay_Ship_02, left2), new(Bay_Ship_08, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Scene Control/Initial/One Way Wall (1)", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("Scene Control/Initial/barnacle_ship__0027_barnacle_floor (118)", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("Scene Control/Initial/barnacle_ship__0027_barnacle_floor (119)", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("Scene Control/Initial/barnacle_ship__0027_barnacle_floor (120)", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
+    public static DoorData Bay_Ship_02__left3 { get; } = new(new(Bay_Ship_02, left3), new(Bay_Ship_07, right1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Base/Glow Doors/dock_steam_door_0001_1", ObstacleType.OneWayMechanismExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Ship_01, "bay_ship_glow_door Plate")),
+            new ObstacleInfo("Base/Glow Doors/ship_hatch_animated_shell_type_rounded (2)", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
     public static DoorData Bay_Ship_02__right1 { get; } = new(new(Bay_Ship_02, right1), new(Bay_Ship_01, left1));
-    public static DoorData Bay_Ship_02__right2 { get; } = new(new(Bay_Ship_02, right2), new(Bay_Ship_06, left1));  // TODO: Masking, door. Escape?
-    public static DoorData Bay_Ship_02__right3 { get; } = new(new(Bay_Ship_02, right3), new(Bay_Ship_04, left1));
-    public static DoorData Bay_Ship_02__right4 { get; } = new(new(Bay_Ship_02, right4), new(Bay_Ship_04, left2));  // TODO: Masking, door. Escape?
+    public static DoorData Bay_Ship_02__right2 { get; } = new(new(Bay_Ship_02, right2), new(Bay_Ship_06, left1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Base/Glow Doors/dock_steam_door_0001_1 (3)", ObstacleType.OneWayMechanismExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Ship_01, "bay_ship_glow_door Plate")),
+            new ObstacleInfo("Base/Glow Doors/ship_hatch_animated_shell_type_rounded (1)", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_02__right3 { get; } = new(new(Bay_Ship_02, right3), new(Bay_Ship_04, left1))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_02__right4 { get; } = new(new(Bay_Ship_02, right4), new(Bay_Ship_04, left2))
+    {
+        Obstacles = new([
+            new ObstacleInfo("Base/Glow Doors/dock_steam_door_0001_1 (1)", ObstacleType.OneWayMechanismExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Ship_01, "bay_ship_glow_door Plate")),
+            new ObstacleInfo("Base/Glow Doors/dock_steam_door_0001_1 (2)", ObstacleType.Other, ObstacleSeverity.AbnormalVisual),
+            new ObstacleInfo("Base/Glow Doors/ship_hatch_animated_shell_type_rounded", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Ship_03__right1 { get; } = new(new(Bay_Ship_03, right1), new(Bay_Ship_02, left1));
-    public static DoorData Bay_Ship_04__left1 { get; } = new(new(Bay_Ship_04, left1), new(Bay_Ship_02, right3));
-    public static DoorData Bay_Ship_04__left2 { get; } = new(new(Bay_Ship_04, left2), new(Bay_Ship_02, right4));  // TODO: Masking, door. Escape?
-    public static DoorData Bay_Ship_04__right1 { get; } = new(new(Bay_Ship_04, right1), new(Bay_Ship_05, left2));  // TODO: Masking, OOB nonsense. Escape?
-    public static DoorData Bay_Ship_04__right2 { get; } = new(new(Bay_Ship_04, right2), new(Bay_Ship_05, left3));
-    public static DoorData Bay_Ship_05__left1 { get; } = new(new(Bay_Ship_05, left1), new(Bay_Ship_06, right1));
-    public static DoorData Bay_Ship_05__left2 { get; } = new(new(Bay_Ship_05, left2), new(Bay_Ship_04, right1));  // TODO: Masking, OOB nonsense. Escape?
-    public static DoorData Bay_Ship_05__left3 { get; } = new(new(Bay_Ship_05, left3), new(Bay_Ship_04, right2));
-    public static DoorData Bay_Ship_05__left4 { get; } = new(new(Bay_Ship_05, left4), new(Bay_Ship_09, right1));
-    public static DoorData Bay_Ship_05__top1 { get; } = new(new(Bay_Ship_05, top1), new(Bay_Ship_01, bot1));  // TODO: Escape-only.
-    public static DoorData Bay_Ship_06__left1 { get; } = new(new(Bay_Ship_06, left1), new(Bay_Ship_02, right2));  // TODO: Door mechanism.
+    public static DoorData Bay_Ship_04__left1 { get; } = new(new(Bay_Ship_04, left1), new(Bay_Ship_02, right3))
+    {
+        Obstacles = new ([
+            new TransitionObstacleInfo("Base/left1", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess),
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_04__left2 { get; } = new(new(Bay_Ship_04, left2), new(Bay_Ship_02, right4))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Base/Glow Doors", ObstacleType.OneWayMechanismExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Ship_01, "bay_ship_glow_door Plate"))
+        ])
+    };
+    public static DoorData Bay_Ship_04__right1 { get; } = new(new(Bay_Ship_04, right1), new(Bay_Ship_05, left2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Scene Control/Escape/plank_wall_cluster_ship_pipes (3)", ObstacleType.OpenAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new TestObjObstacleInfo("Scene Control", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_04__right2 { get; } = new(new(Bay_Ship_04, right2), new(Bay_Ship_05, left3))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_05__left1 { get; } = new(new(Bay_Ship_05, left1), new(Bay_Ship_06, right1))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_05__left2 { get; } = new(new(Bay_Ship_05, left2), new(Bay_Ship_04, right1))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", false, ObstacleType.OpenAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_05__left3 { get; } = new(new(Bay_Ship_05, left3), new(Bay_Ship_04, right2))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_05__left4 { get; } = new(new(Bay_Ship_05, left4), new(Bay_Ship_09, right1))
+    {
+        Obstacles = new ([
+            new TestObjObstacleInfo("Scene Control", true, ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_05__top1 { get; } = new(new(Bay_Ship_05, top1), new(Bay_Ship_01, bot1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Scene Control/Initial/Scenery/vent cap", ObstacleType.OpenAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility),
+            new ObstacleInfo("Scene Control/Escape/One Way Wall (2)", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
+        ])
+    };
+    public static DoorData Bay_Ship_06__left1 { get; } = new(new(Bay_Ship_06, left1), new(Bay_Ship_02, right2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Base/bay_ship_glow_door", ObstacleType.OneWayMechanismEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_Ship_01, "bay_ship_glow_door Plate")),
+            new ObstacleInfo("Base/Hornet_pressure_plate/Plate", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Ship_06__right1 { get; } = new(new(Bay_Ship_06, right1), new(Bay_Ship_05, left1));
     public static DoorData Bay_Ship_07__right1 { get; } = new(new(Bay_Ship_07, right1), new(Bay_Ship_02, left3));
     public static DoorData Bay_Ship_07__top1 { get; } = new(new(Bay_Ship_07, top1), new(Bay_Ship_08, bot1));
-    public static DoorData Bay_Ship_08__bot1 { get; } = new(new(Bay_Ship_08, bot1), new(Bay_Ship_07, top1));
-    public static DoorData Bay_Ship_08__right1 { get; } = new(new(Bay_Ship_08, right1), new(Bay_Ship_02, left2));  // TODO: Breakable wall.
+    public static DoorData Bay_Ship_08__bot1 { get; } = new(new(Bay_Ship_08, bot1), new(Bay_Ship_07, top1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Scene Control/Escape/terrain collider (63)", ObstacleType.ClosedAfterProgression, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility),
+            new ObstacleInfo("Scene Control/Escape/front_lid (1)", ObstacleType.Mask, ObstacleSeverity.LimitsVisibility),
+            new ObstacleInfo("Scene Control/Escape/Lever Top (1)", ObstacleType.Mask, ObstacleSeverity.LimitsVisibility)
+        ])
+    };
+    public static DoorData Bay_Ship_08__right1 { get; } = new(new(Bay_Ship_08, right1), new(Bay_Ship_02, left2))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("Base/One Way Wall (1)", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new ObstacleInfo("Scene Control/Initial/vent cap[0]", ObstacleType.Mask, ObstacleSeverity.LimitsVisibility),
+            new ObstacleInfo("Scene Control/Initial/vent cap[1]", ObstacleType.Mask, ObstacleSeverity.LimitsVisibility),
+            new ObstacleInfo("Scene Control/Escape/Breakable Wall B", ObstacleType.OneWayBreakableEntry, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new UnmaskerInfo("Masks", null)
+        ])
+    };
     public static DoorData Bay_Ship_09__right1 { get; } = new(new(Bay_Ship_09, right1), new(Bay_Ship_05, left4));
-    public static DoorData Bay_Ship_Escape__bot1 { get; } = new(new(Bay_Ship_Escape, bot1), null, new(Bay_Ship_01, top1));  // TODO: Maybe not a real transition? Looks glitchy.
+    //public static DoorData Bay_Ship_Escape__bot1 { get; } = new(new(Bay_Ship_Escape, bot1), null, new(Bay_Ship_01, top1));
     public static DoorData Bay_Ship_Escape__door_escape { get; } = new(new(Bay_Ship_Escape, door_escape));
     public static DoorData Bay_Shop__left1 { get; } = new(new(Bay_Shop, left1), new(Bay_01, door1));
     public static DoorData Bay_Submersible__top1 { get; } = new(new(Bay_Submersible, top1))
@@ -2288,7 +2716,12 @@ public static class BaseGateList
     public static DoorData Shadow_22__top2 { get; } = new(new(Shadow_22, top2), new(Library_07, bot2));
     public static DoorData Shadow_22__top3 { get; } = new(new(Shadow_22, top3), new(Library_07, bot3));
     public static DoorData Shadow_23__left1 { get; } = new(new(Shadow_23, left1), new(Shadow_02, right3));
-    public static DoorData Shadow_23__right1 { get; } = new(new(Shadow_23, right1), new(Bay_04, left1));
+    public static DoorData Shadow_23__right1 { get; } = new(new(Shadow_23, right1), new(Bay_04, left1))
+    {
+        Obstacles = new ([
+            new ObstacleInfo("bay_one_way_blocker", ObstacleType.OneWayBreakableExit, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo(Bay_04, "BayReturnOnewayWall"))
+        ])
+    };
     public static DoorData Shadow_24__left1 { get; } = new(new(Shadow_24, left1), new(Shadow_19, right2));
     public static DoorData Shadow_25__left1 { get; } = new(new(Shadow_25, left1), new(Shadow_19, right1));
     public static DoorData Shadow_26__left1 { get; } = new(new(Shadow_26, left1), new(Shadow_01, right2));
