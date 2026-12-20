@@ -287,10 +287,8 @@ public static class BaseGateList
     public static DoorData Bay_01__door1 { get; } = new(new(Bay_01, door1), new(Bay_Shop, left1));
     public static DoorData Bay_01__door2 { get; } = new(new(Bay_01, door2), new(Bay_House, right1));
     public static DoorData Bay_01__door_arriveAtBay { get; } = new(new(Bay_01, door_arriveAtBay));
-    // No difference to Bay_01__door_arriveAtBay
-    //public static DoorData Bay_01__door_arriveAtBay_BlueIslandReady { get; } = new(new(Bay_01, door_arriveAtBay_BlueIslandReady));
-    // Seems unused
-    //public static DoorData Bay_01__door_arriveByBoat { get; } = new(new(Bay_01, door_arriveByBoat));
+    //public static DoorData Bay_01__door_arriveAtBay_BlueIslandReady { get; } = new(new(Bay_01, door_arriveAtBay_BlueIslandReady));  // Same as Bay_01__door_arriveAtBay
+    //public static DoorData Bay_01__door_arriveByBoat { get; } = new(new(Bay_01, door_arriveByBoat));  // Vestigial.
     public static DoorData Bay_01__left1 { get; } = new(new(Bay_01, left1), new(Bay_03, right1));
     public static DoorData Bay_01__top1 { get; } = new(new(Bay_01, top1), new(Bay_02, bot1));
     public static DoorData Bay_01__top2 { get; } = new(new(Bay_01, top2), new(Bay_02, bot2));
@@ -394,7 +392,7 @@ public static class BaseGateList
     public static DoorData Bay_Cave_08__right1 { get; } = new(new(Bay_Cave_08, right1), new(Bay_Cave_03, left1));
     public static DoorData Bay_Cave_09__left1 { get; } = new(new(Bay_Cave_09, left1), new(Bay_Cave_01, right1));
     public static DoorData Bay_Cave_09__left2 { get; } = new(new(Bay_Cave_09, left2), new(Bay_Cave_06, right1));
-    //public static DoorData Bay_Cave_10__left1 { get; } = new(new(Bay_Cave_10, left1), null, new(Bay_Cave_10, right1));
+    //public static DoorData Bay_Cave_10__left1 { get; } = new(new(Bay_Cave_10, left1), null, new(Bay_Cave_10, right1));  // Not a real transition.
     public static DoorData Bay_Cave_10__right1 { get; } = new(new(Bay_Cave_10, right1), new(Bay_Cave_12, left2));
     public static DoorData Bay_Cave_11__left1 { get; } = new(new(Bay_Cave_11, left1), new(Bay_Cave_02, right1));
     public static DoorData Bay_Cave_12__left1 { get; } = new(new(Bay_Cave_12, left1), new(Bay_Cave_04, right1));
@@ -622,8 +620,7 @@ public static class BaseGateList
             new ObstacleInfo("Ocean Parent/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
         ])
     };
-    // Unused
-    //public static DoorData Bay_Island_Pillars__door_arriveByBoat { get; } = new(new(Bay_Island_Pillars, door_arriveByBoat));
+    //public static DoorData Bay_Island_Pillars__door_arriveByBoat { get; } = new(new(Bay_Island_Pillars, door_arriveByBoat));  // Unused
     public static DoorData Bay_Island_Tavern__bot_sub { get; } = new(new(Bay_Island_Tavern, bot_sub), null, new(Bay_Submersible, top1))
     {
         Obstacles = new ([
@@ -761,7 +758,7 @@ public static class BaseGateList
     public static DoorData Bay_Mansion_Interior_top__right1 { get; } = new(new(Bay_Mansion_Interior_top, right1), new(Bay_Mansion, left1));
     public static DoorData Bay_Mansion_Interior_top__top1 { get; } = new(new(Bay_Mansion_Interior_top, top1), new(Bay_Mansion, bot1));
     public static DoorData Bay_Open_Sea__door_startGame { get; } = new(new(Bay_Open_Sea, door_startGame));
-    //public static DoorData Bay_Pirate_Intro__bot1 { get; } = new(new(Bay_Pirate_Intro, bot1));
+    //public static DoorData Bay_Pirate_Intro__bot1 { get; } = new(new(Bay_Pirate_Intro, bot1));  // Vestigial.
     public static DoorData Bay_Pirate_Intro__door_wakeTiedUp { get; } = new(new(Bay_Pirate_Intro, door_wakeTiedUp));
     public static DoorData Bay_Raft__bot_sub { get; } = new(new(Bay_Raft, bot_sub), null, new(Bay_Submersible, top1))
     {
@@ -926,7 +923,7 @@ public static class BaseGateList
         ])
     };
     public static DoorData Bay_Ship_09__right1 { get; } = new(new(Bay_Ship_09, right1), new(Bay_Ship_05, left4));
-    //public static DoorData Bay_Ship_Escape__bot1 { get; } = new(new(Bay_Ship_Escape, bot1), null, new(Bay_Ship_01, top1));
+    //public static DoorData Bay_Ship_Escape__bot1 { get; } = new(new(Bay_Ship_Escape, bot1), null, new(Bay_Ship_01, top1));  // Vestigial.
     public static DoorData Bay_Ship_Escape__door_escape { get; } = new(new(Bay_Ship_Escape, door_escape));
     public static DoorData Bay_Shop__left1 { get; } = new(new(Bay_Shop, left1), new(Bay_01, door1));
     public static DoorData Bay_Submersible__top1 { get; } = new(new(Bay_Submersible, top1))

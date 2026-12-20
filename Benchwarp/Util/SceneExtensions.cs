@@ -1,127 +1,94 @@
-﻿using UnityEngine;
+﻿using System.Text.RegularExpressions;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
+namespace Benchwarp.Util;
 
-
-namespace Benchwarp.Util
+internal static class SceneExtensions
 {
-    internal static class SceneExtensions
+    private static readonly List<GameObject> rootObjects = new(500);
+
+    private static GameObject? FindGameObjectInternal(string path, IReadOnlyList<GameObject> rootObjects)
     {
-        private static readonly List<GameObject> rootObjects = new(500);
+        string[] segments = path.Split('/');
+        if (segments.Length == 0)
+            return null;
 
-        /// <summary>
-        /// Objects in the same hierarchy with the same name can be differentiated by an "[x]" suffix in the path segment.
-        /// e.g. the first child with duplicate name corresponds to "objectName[0]" and the second that appears will be "objectName[1]".
-        /// </summary>
-        /// <param name="s"></param>
-        /// <param name="path"></param>
-        /// <param name="warnIfNotFound"></param>
-        /// <returns></returns>
-        public static GameObject? FindGameObject(this Scene s, string path, bool warnIfNotFound)
+        ParseSegment(segments[0], out string rootName, out int rootIndex);
+        GameObject? root = FindNthRootByName(rootObjects, rootName, rootIndex);
+        if (root == null)
+            return null;
+
+        Transform? current = root.transform;
+        foreach (string segment in segments.Skip(1))
         {
-            s.GetRootGameObjects(rootObjects);
-            GameObject? result = null;
+            ParseSegment(segment, out string name, out int matchIndex);
+            current = FindNthChildByName(current, name, matchIndex);
+            if (current == null) break;
+        }
 
-            try
-            {
-                string[] segments = path.Split('/');
-                ParseSegment(segments[0], out string rootName, out int rootIndex);
+        if (current != null)
+            return current.gameObject;
+        else
+            return null;
+    }
 
-                if (segments.Length == 1)
-                {
-                    result = FindNthRootByName(rootObjects, rootName, rootIndex);
-                }
-                else
-                {
-                    int seenRoots = 0;
-                    for (int r = 0; r < rootObjects.Count; r++)
-                    {
-                        GameObject root = rootObjects[r];
-                        if (root.name != rootName) continue;
-                        if (seenRoots < rootIndex)
-                        { 
-                            seenRoots++;
-                            continue;
-                        }
+    /// <summary>
+    /// Objects in the same hierarchy with the same name can be differentiated by an "[x]" suffix in the path segment.
+    /// e.g. the first child with duplicate name corresponds to "objectName[0]" and the second that appears will be "objectName[1]".
+    /// </summary>
+    /// <param name="s"></param>
+    /// <param name="path"></param>
+    /// <param name="warnIfNotFound"></param>
+    /// <returns></returns>
+    public static GameObject? FindGameObject(this Scene s, string path, bool warnIfNotFound)
+    {
+        s.GetRootGameObjects(rootObjects);
+        GameObject? result = null;
 
-                        Transform? current = root.transform;
-                        for (int i = 1; i < segments.Length; i++)
-                        {
-                            ParseSegment(segments[i], out string name, out int matchIndex);
-                            current = FindNthChildByName(current, name, matchIndex);
-                            if (current == null) break;
-                        }
-
-                        if (current != null)
-                        {
-                            result = current.gameObject;
-                            break;
-                        }
-
-                        seenRoots++;
-                    }
-                }
-            }
-            finally
-            {
-                if (result == null && warnIfNotFound)
-                {
-                    LogWarn($"Failed to find object {path} in scene {s.name}. Existing objects are {s.Dump()}.");
-                }
-
-                rootObjects.Clear();
-            }
-
+        try
+        {
+            result = FindGameObjectInternal(path, rootObjects);
             return result;
         }
-
-        private static void ParseSegment(string segment, out string name, out int matchIndex)
+        finally
         {
-            int openBracket = segment.LastIndexOf('[');
-            if (openBracket < 0)
-            {
-                name = segment;
-                matchIndex = 0;
-                return;
-            }
+            if (result == null && warnIfNotFound)
+                LogWarn($"Failed to find object {path} in scene {s.name}. Existing objects are {s.Dump()}.");
 
-            name = segment.Substring(0, openBracket);
-            string indexPart = segment.Substring(openBracket + 1, segment.Length - openBracket - 2);
-            matchIndex = int.Parse(indexPart);
+            rootObjects.Clear();
         }
+    }
 
-        private static GameObject? FindNthRootByName(List<GameObject> roots, string name, int matchIndex)
+    private static readonly Regex segmentRegex = new("^([^/\\[\\]]+)\\[(\\d+)\\]$");
+
+    private static void ParseSegment(string segment, out string name, out int matchIndex)
+    {
+        if (segmentRegex.Match(segment) is Match { Success: true } m)
         {
-            int seen = 0;
-            for (int i = 0; i < roots.Count; i++)
-            {
-                GameObject root = roots[i];
-                if (root.name != name) continue;
-                if (seen == matchIndex) return root;
-                seen++;
-            }
-            return null;
+            name = m.Groups[1].Value;
+            matchIndex = int.Parse(m.Groups[2].Value);
         }
-
-        private static Transform? FindNthChildByName(Transform parent, string name, int matchIndex)
+        else
         {
-            int seen = 0;
-            int childCount = parent.childCount;
-            for (int i = 0; i < childCount; i++)
-            {
-                Transform child = parent.GetChild(i);
-                if (child.name != name) continue;
-                if (seen == matchIndex) return child;
-                seen++;
-            }
-            return null;
+            name = segment;
+            matchIndex = 0;
         }
+    }
 
-        private static string Dump(this Scene s) => string.Join("\n", s.Traverse().Select(p => p.path));
+    private static GameObject? FindNthRootByName(IReadOnlyList<GameObject> roots, string name, int matchIndex) =>
+        roots.Where(g => g.name == name).Skip(matchIndex).FirstOrDefault();
 
-        private static List<(string path, GameObject go)> Traverse(this Scene s)
+    private static Transform? FindNthChildByName(Transform parent, string name, int matchIndex) =>
+        parent.OfType<Transform>().Where(t => t.name == name).Skip(matchIndex).FirstOrDefault();
+
+    private static string Dump(this Scene s) => string.Join("\n", s.Traverse().Select(p => p.path));
+
+    private static List<(string path, GameObject go)> Traverse(this Scene s)
+    {
+        s.GetRootGameObjects(rootObjects);
+        try
         {
-            s.GetRootGameObjects(rootObjects);
             List<(string, GameObject)> results = new();
             foreach (GameObject g in rootObjects)
             {
@@ -129,15 +96,19 @@ namespace Benchwarp.Util
             }
             return results;
         }
-
-        private static void TraverseInternal(string path, Transform t, List<(string, GameObject)> results)
+        finally
         {
-            path = $"{path}/{t.name}";
-            results.Add((path, t.gameObject));
-            foreach (Transform u in t)
-            {
-                TraverseInternal(path, u, results);
-            }
+            rootObjects.Clear();
+        }
+    }
+
+    private static void TraverseInternal(string path, Transform t, List<(string, GameObject)> results)
+    {
+        path = $"{path}/{t.name}";
+        results.Add((path, t.gameObject));
+        foreach (Transform u in t)
+        {
+            TraverseInternal(path, u, results);
         }
     }
 }
