@@ -327,7 +327,7 @@ public class GUIController : MonoBehaviour
                 pageToSet++;
             }
 
-            GameObject dropdownObj = BuildButton(benchMenuCanvas, menuArea, $"BENCH_AREA_LABEL({menuArea})", btnOffsetX, -btnOffsetY, TopLeftCorner, hotkey: ((char)('A' + i - 1)).ToString());
+            GameObject dropdownObj = BuildButton(benchMenuCanvas, menuArea, $"BENCH_AREA_LABEL({menuArea})", btnOffsetX, -btnOffsetY, TopLeftCorner, hotkey: HotkeyInput.GetLetterLabel(i - 1));
             BenchDropdown dropdown = dropdownObj.AddComponent<BenchDropdown>();
             dropdown.page = pageToSet;
             dropdown.Init(dropdownObj, menuArea, benches);
