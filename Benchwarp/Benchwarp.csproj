@@ -64,11 +64,11 @@
     <PackageReference Include="UnityEngine.Modules" Version="6000.0.50" IncludeAssets="compile" />
     <PackageReference Include="Silksong.GameLibs" Version="*-*" PrivateAssets="all" />
     <!--Plugin dependencies-->
-    <PackageReference Include="Silksong.PrepatcherPlugin" Version="1.4.0" />
-    <PackageReference Include="Silksong.AssetHelper" Version="1.3.2" />
-    <PackageReference Include="Silksong.ModMenu" Version="0.7.4" />
+    <PackageReference Include="Silksong.PrepatcherPlugin" Version="2.0.0" />
+    <PackageReference Include="Silksong.AssetHelper" Version="1.3.3" />
+    <PackageReference Include="Silksong.ModMenu" Version="1.0.0" />
     <PackageReference Include="Silksong.DataManager" Version="1.2.2" />
-    <PackageReference Include="Silksong.FsmUtil" Version="0.3.16" />
+    <PackageReference Include="Silksong.FsmUtil" Version="0.3.17" />
   </ItemGroup>
 
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Release'">
