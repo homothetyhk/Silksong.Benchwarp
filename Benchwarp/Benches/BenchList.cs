@@ -18,7 +18,7 @@ public static class BenchList
     /// </summary>
     public static BenchData? CurrentBenchRespawn { get; private set; }
 
-    public static void RefreshBenchList()
+    public static void RefreshBenchList(bool rebuildMenu = true)
     {
         _benchList.Clear();
         _benchList.AddRange(BaseBenchList.BaseBenches);
@@ -27,7 +27,7 @@ public static class BenchList
         BenchListModifiers.SortBenchList(_benchList);
         _groupList.Clear();
         _groupList.AddRange(_benchList.GroupBy(b => b.MenuArea).Select(g => new AreaBenchGroup { MenuArea = g.Key, Benches = new([.. g]) }));
-        GUIController.RebuildBenchMenu();
+        if (rebuildMenu) GUIController.RebuildBenchMenu();
     }   
 
     internal static void UpdateRespawn(RespawnInfo info)
@@ -50,6 +50,6 @@ public static class BenchList
         Benches = new(_benchList);
         _groupList = [];
         BenchGroups = new(_groupList);
-        RefreshBenchList();
+        RefreshBenchList(rebuildMenu: false);
     }
 }

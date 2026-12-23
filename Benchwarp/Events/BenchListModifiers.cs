@@ -69,7 +69,7 @@ public static class BenchListModifiers
 
     static BenchListModifiers()
     {
-        benchSuppressorsOwner.OnSubscribersChanged += BenchList.RefreshBenchList;
-        benchInjectorsOwner.OnSubscribersChanged += BenchList.RefreshBenchList;
+        benchSuppressorsOwner.OnSubscribersChanged += () => BenchList.RefreshBenchList();
+        benchInjectorsOwner.OnSubscribersChanged += () => BenchList.RefreshBenchList();
     }
 }
