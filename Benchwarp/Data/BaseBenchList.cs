@@ -285,10 +285,10 @@ public static class BaseBenchList
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.WILDS));
 
     // Sea of Sorrows Benches
-    public static BenchData BayClamShell { get; } = new(BenchName: "Clam Shell", MenuArea: "Pharloom Bay",
+    public static BenchData BayHouse { get; } = new(BenchName: "House", MenuArea: "Pharloom Bay",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_House, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.PHARLOOM_BAY));
-    // TODO: This bench is inaccessible during the Pirate invasion.
+    // This bench is inaccessible during the Pirate invasion.
     // It uses different objects before and after the invasion, but both are named 'RestBench'.
     public static BenchData BayTown { get; } = new(BenchName: "Town", MenuArea: "Pharloom Bay",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_01, RespawnMarkerName: RespawnMarkerNames.RestBench,
@@ -297,27 +297,10 @@ public static class BaseBenchList
     public static BenchData SeaSwimmer { get; } = new(BenchName: "Sea Swimmer", MenuArea: "Pharloom Bay",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Submersible, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    // Boat benches are generally inaccessible once you acquire the submarine. Some of these work but are jank, some put you OOB.
-    // A possible solution would be to define a new IslandRespawnInfo which puts you in Boatbug's raft if you don't have the
-    // sea swimmer, otherwise it puts you in the sea swimmer and sets the appropriate location in PlayerData.
-    public static BenchData BayBoat { get; } = new(BenchName: "Boat", MenuArea: "Pharloom Bay",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_01, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.PHARLOOM_BAY));
-    // TODO: With submarine, falls OOB then respawns back on dock.
-    public static BenchData TwinIslesBoat { get; } = new(BenchName: "Twin Isles", MenuArea: "The Isles",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Twins, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    // TODO: With submarine, spawns stuck inside submarine.
-    public static BenchData ClambiteCoveBoat { get; } = new(BenchName: "Clambite Cove", MenuArea: "The Isles",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Clam, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    public static BenchData ReelersRaftBoat { get; } = new(BenchName: "Reeler's Raft", MenuArea: "The Isles",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Raft, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    // TODO: With submarine, falls OOB.
-    public static BenchData SharpshoalReefBoat { get; } = new(BenchName: "Sharpshoal Reef", MenuArea: "The Isles",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Test, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    // the below bench is always inactive. It is used as a hardsave when returning to bay by boat.
+    // public static BenchData BayBoat { get; } = new(BenchName: "Boat", MenuArea: "Pharloom Bay",
+    //          RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_01, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+    //              RespawnType: RespawnTypes.Bench, MapZone: MapZone.PHARLOOM_BAY));
     // This bench is vestigial and is not accessible with or without the sea swimmer.
     // public static BenchData ThePillarsBoat { get; } = new(BenchName: "The Pillars", MenuArea: "The Isles",
     //             RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Pillars, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
@@ -326,54 +309,64 @@ public static class BaseBenchList
     // public static BenchData HatcheryRockBoat { get; } = new(BenchName: "Hatchery Rock", MenuArea: "The Isles",
     //             RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Treasure_Island, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
     //                 RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    // TODO: With submarine, spawns stuck inside submarine.
-    public static BenchData SaltyShellBoat { get; } = new(BenchName: "Boat", MenuArea: "Salty Shell",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Tavern, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    public static BenchData SaltyShell { get; } = new(BenchName: "Tavern", MenuArea: "Salty Shell",
+    public static BenchData SaltyShell { get; } = new(BenchName: "Salty Shell", MenuArea: "Undersea",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Tavern_Interior, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    // TODO: With submarine, spawns stuck inside submarine.
-    public static BenchData GamorgaBoat { get; } = new(BenchName: "Boat", MenuArea: "Gamorga",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    public static BenchData GamorgaBasement { get; } = new(BenchName: "Basement", MenuArea: "Gamorga",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Basement, RespawnMarkerName: RespawnMarkerNames.RestBench__1_,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    // TODO: With submarine, spawns stuck inside submarine.
-    public static BenchData ScourersFortBoat { get; } = new(BenchName: "Boat", MenuArea: "Scourer's Fort",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Fort_01, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.BAY_FORT));
-    public static BenchData ScourersFortWest { get; } = new(BenchName: "West", MenuArea: "Scourer's Fort",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Fort_12, RespawnMarkerName: RespawnMarkerNames.RestBench__1_,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.BAY_FORT));
-    public static BenchData ScourersFortEast { get; } = new(BenchName: "East", MenuArea: "Scourer's Fort",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Fort_14, RespawnMarkerName: RespawnMarkerNames.RestBench__1_,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.BAY_FORT));
-    // TODO: With submarine, spawns stuck inside submarine.
-    public static BenchData SaltbreakManorBoat { get; } = new(BenchName: "Boat", MenuArea: "Saltbreak Manor",
-                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Mansion, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
-                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    public static BenchData SaltbreakManor { get; } = new(BenchName: "Manor", MenuArea: "Saltbreak Manor",
+    public static BenchData SaltbreakManor { get; } = new(BenchName: "Saltbreak Manor", MenuArea: "Undersea",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Mansion_Interior_top, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
-    public static BenchData DrownedDepthsShipwreck { get; } = new(BenchName: "Shipwreck", MenuArea: "Drowned Depths",
+    public static BenchData GamorgaLab { get; } = new(BenchName: "Gamorga Lab", MenuArea: "Undersea",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Basement, RespawnMarkerName: RespawnMarkerNames.RestBench__1_,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData DrownedDepthsShip { get; } = new(BenchName: "Dreadclaw's Ship", MenuArea: "Undersea",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Cave_Sub, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.KELP_FOREST));
-    public static BenchData DrownedDepthsFishingPond { get; } = new(BenchName: "Fishing Pond", MenuArea: "Drowned Depths",
+    public static BenchData DrownedDepthsFishingPond { get; } = new(BenchName: "Fishing Pond", MenuArea: "Undersea",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Cave_07, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.KELP_FOREST));
-    public static BenchData DrownedDepthsDreadclaw { get; } = new(BenchName: "Dreadclaw", MenuArea: "Drowned Depths",
+    public static BenchData DrownedDepthsDreadclaw { get; } = new(BenchName: "Dreadclaw", MenuArea: "Undersea",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Cave_11, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.KELP_FOREST));
+    public static BenchData ScourersFortMeego { get; } = new(BenchName: "Meego", MenuArea: "Scourers",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Fort_12, RespawnMarkerName: RespawnMarkerNames.RestBench__1_,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.BAY_FORT));
+    public static BenchData ScourersFortNoticeBoard { get; } = new(BenchName: "Fort Notice Board", MenuArea: "Scourers",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Fort_14, RespawnMarkerName: RespawnMarkerNames.RestBench__1_,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.BAY_FORT));
     // TODO: Bench still works when the engine is broken but you can't go anywhere.
-    public static BenchData TheDauntilusEntrance { get; } = new(BenchName: "Entrance", MenuArea: "The Dauntilus",
+    public static BenchData DauntilusEntrance { get; } = new(BenchName: "Dauntilus Entrance", MenuArea: "Scourers",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Ship_01, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.PHARLOOM_BAY));
     // Bench works fine when the Dauntilus is exploded but can't get out.
-    public static BenchData TheDauntilusEast { get; } = new(BenchName: "East", MenuArea: "The Dauntilus",
+    public static BenchData DauntilusBridge { get; } = new(BenchName: "Dauntilus Bridge", MenuArea: "Scourers",
                 RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Ship_09, RespawnMarkerName: RespawnMarkerNames.RestBench,
                     RespawnType: RespawnTypes.Bench, MapZone: MapZone.PHARLOOM_BAY));
+    // Boat benches are generally inaccessible once you acquire the submarine. Some of these work but are jank, some put you OOB.
+    // See BoatbugBenchFix
+    public static BenchData TwinIslesBoat { get; } = new(BenchName: "Twin Isles", MenuArea: "Boatbug",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Twins, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData ClambiteCoveBoat { get; } = new(BenchName: "Clambite Cove", MenuArea: "Boatbug",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Clam, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData SharpshoalReefBoat { get; } = new(BenchName: "Sharpshoal Reef", MenuArea: "Boatbug",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Test, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData SaltyShellBoat { get; } = new(BenchName: "Salty Shell", MenuArea: "Boatbug",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island_Tavern, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData ScourersFortBoat { get; } = new(BenchName: "Scourer's Fort", MenuArea: "Boatbug (cont)",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Fort_01, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.BAY_FORT));
+    public static BenchData SaltbreakManorBoat { get; } = new(BenchName: "Saltbreak Manor", MenuArea: "Boatbug (cont)",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Mansion, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData ReelersRaftBoat { get; } = new(BenchName: "Reeler's Raft", MenuArea: "Boatbug (cont)",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Raft, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
+    public static BenchData GamorgaBoat { get; } = new(BenchName: "Gamorga", MenuArea: "Boatbug (cont)",
+                RespawnInfo: new RespawnInfo(SceneName: SceneNames.Bay_Island, RespawnMarkerName: RespawnMarkerNames.RestBench_Boat,
+                    RespawnType: RespawnTypes.Bench, MapZone: MapZone.UNDERSEA));
     // End Sea of Sorrows Benches.
 
     public static ReadOnlyCollection<BenchData> BaseBenches { get; } = new([
@@ -458,27 +451,18 @@ public static class BaseBenchList
         EscapeAbyss,
         WeavenestAtla,
         WeavenestCindril,
-        BayClamShell,
+        BayHouse,
         BayTown,
         SeaSwimmer,
-        BayBoat,
-        TwinIslesBoat,
-        ClambiteCoveBoat,
-        ReelersRaftBoat,
-        SharpshoalReefBoat,
-        SaltyShellBoat,
         SaltyShell,
-        GamorgaBoat,
-        GamorgaBasement,
-        ScourersFortBoat,
-        ScourersFortWest,
-        ScourersFortEast,
-        SaltbreakManorBoat,
+        ScourersFortMeego,
+        ScourersFortNoticeBoard,
         SaltbreakManor,
-        DrownedDepthsShipwreck,
+        GamorgaLab,
+        DrownedDepthsShip,
         DrownedDepthsFishingPond,
         DrownedDepthsDreadclaw,
-        TheDauntilusEntrance,
-        TheDauntilusEast,
+        DauntilusEntrance,
+        DauntilusBridge,
         ]);
 }

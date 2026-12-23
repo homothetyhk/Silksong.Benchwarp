@@ -14,6 +14,7 @@ public class ConfigSettings
         data.AlwaysToggleAll.SettingChanged += (_, _) => Invoke(OnAlwaysToggleAllChanged);
         data.EnableHotkeys.SettingChanged += (_, _) => Invoke(OnEnableHotkeysChanged);
         data.EnableDeploy.SettingChanged += (_, _) => Invoke(OnEnableDeployChanged);
+        data.IncludeBoatbugBenches.SettingChanged += (_, _) => Invoke(OnIncludeBoatbugBenchesChanged);
         data.RecoveryMode.SettingChanged += (_, _) => Invoke(OnRecoveryModeChanged);
     }
 
@@ -51,6 +52,13 @@ public class ConfigSettings
         set => data.EnableHotkeys.Value = value;
     }
     internal static event Action? OnEnableHotkeysChanged;
+
+    public bool IncludeBoatbugBenches
+    {
+        get => data.IncludeBoatbugBenches.Value;
+        set => data.IncludeBoatbugBenches.Value = value;
+    }
+    internal static event Action? OnIncludeBoatbugBenchesChanged;
 
     public bool RecoveryMode
     {

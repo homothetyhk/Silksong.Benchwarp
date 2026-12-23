@@ -9,5 +9,6 @@ public class ConfigSettingsData
     public required ConfigEntry<bool> AlwaysToggleAll { get; init; }
     public required ConfigEntry<bool> EnableDeploy { get; init; }
     public required ConfigEntry<bool> EnableHotkeys { get; init; }
+    public required ConfigEntry<bool> IncludeBoatbugBenches { get; init; }
     public required ConfigEntry<bool> RecoveryMode { get; init; }
 }

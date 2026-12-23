@@ -48,6 +48,7 @@ public partial class BenchwarpPlugin : BaseUnityPlugin
             Patches.DataManagerFix.Hook();
             Patches.RedeployPatch.Hook();
             Patches.StyxBenchFix.Hook();
+            Patches.BoatbugBenchFix.Hook();
             Components.GUIController.Setup();
         }
         catch (Exception e)
@@ -79,6 +80,7 @@ public partial class BenchwarpPlugin : BaseUnityPlugin
             Patches.DataManagerFix.Unhook();
             Patches.RedeployPatch.Unhook();
             Patches.StyxBenchFix.Unhook();
+            Patches.BoatbugBenchFix.Unhook();
             Components.GUIController.Unload();
         }
         catch (Exception e)
