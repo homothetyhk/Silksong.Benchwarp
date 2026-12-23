@@ -298,6 +298,16 @@ public class GUIController : MonoBehaviour
 
     private static int MaxPages(int amount, int perPage) => (amount + (perPage - 1)) / perPage;
 
+    public static void RebuildBenchMenu()
+    {
+        if (_instance && _instance.benchMenuCanvas)
+        {
+            Destroy(_instance.benchMenuCanvas);
+            _instance.BuildBenchMenu();
+            if (BenchwarpPlugin.ConfigSettings.AlwaysToggleAll) Instance.ToggleDropdowns(true);
+        }
+    }
+
     private void BuildBenchMenu()
     {
         benchMenuCanvas = BuildCanvas("Bench Menu Canvas");
@@ -316,6 +326,7 @@ public class GUIController : MonoBehaviour
 
 
         int pageToSet = 0;
+        dropdowns.Clear();
 
         int i = 0;
         foreach ((string menuArea, ReadOnlyCollection<BenchData> benches) in BenchList.BenchGroups)
