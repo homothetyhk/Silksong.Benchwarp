@@ -19,6 +19,8 @@ public static class ChangeScene
         ModEvents.InvokeOnBenchwarp();
         
         PlayerDataAccess.atBench = false;
+        HeroController.instance.WaterCtrl?.ExitWaterRegionIfInside();
+        HeroController.instance.ResetSaltEffect();
 
         gm.SaveGame((worked) =>
         {
@@ -28,6 +30,7 @@ public static class ChangeScene
             }
         });
 
+        UIManager.instance.StopAllCoroutines();
         gm.StartCoroutine(gm.PauseGameToggle(false));
     }
 
@@ -61,6 +64,7 @@ public static class ChangeScene
                 HeroController.instance.cState.onConveyorV = false;
             }
             HeroController.instance.cState.nearBench = false;
+            HeroController.instance.WaterCtrl?.ExitWaterRegionIfInside();
         }
 
         SceneLoad load = GameManager.instance.sceneLoad;

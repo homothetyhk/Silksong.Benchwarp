@@ -2,6 +2,7 @@
 
 public static class PrimitiveGateNames
 {
+    public const string bot_sub = "bot_sub";
     public const string bot1 = "bot1";
     public const string bot1_firstEntry = "bot1 firstEntry";
     public const string bot2 = "bot2";
@@ -11,7 +12,14 @@ public static class PrimitiveGateNames
     public const string bot6 = "bot6";
     public const string bot7 = "bot7";
     public const string bot8 = "bot8";
+    public const string bot9 = "bot9";
+    public const string bot10 = "bot10";
+    public const string bot11 = "bot11";
     public const string door_act3_wakeUp = "door_act3_wakeUp";
+    public const string door_arrive = "door_arrive";
+    public const string door_arriveAtBay = "door_arriveAtBay";
+    public const string door_arriveAtBay_BlueIslandReady = "door_arriveAtBay_BlueIslandReady";
+    public const string door_arriveByBoat = "door_arriveByBoat";
     public const string door_arriveFromTower = "door_arriveFromTower";
     public const string door_caravanTravelEnd = "door_caravanTravelEnd";
     public const string door_cinematicEnd = "door_cinematicEnd";
@@ -22,11 +30,13 @@ public static class PrimitiveGateNames
     public const string door_enterRedMemory_Hive = "door_enterRedMemory Hive";
     public const string door_enterRedMemory_Weaver = "door_enterRedMemory Weaver";
     public const string door_entry = "door_entry";
+    public const string door_escape = "door_escape";
     public const string door_fastTravelExit = "door_fastTravelExit";
     public const string door_memoryEnd = "door_memoryEnd";
     public const string door_ritualEnd = "door_ritualEnd";
     public const string door_slabCaged = "door_slabCaged";
     public const string door_test = "door_test";
+    public const string door_startGame = "door_startGame";
     public const string door_tubeEnter = "door_tubeEnter";
     public const string door_wakeInMemory = "door_wakeInMemory";
     public const string door_wakeInRedMemory_Beast = "door_wakeInRedMemory Beast";
@@ -34,6 +44,7 @@ public static class PrimitiveGateNames
     public const string door_wakeInRedMemory_Root = "door_wakeInRedMemory Root";
     public const string door_wakeInRedMemory_Weaver = "door_wakeInRedMemory Weaver";
     public const string door_wakeOnGround = "door_wakeOnGround";
+    public const string door_wakeTiedUp = "door_wakeTiedUp";
     public const string door1 = "door1";
     public const string door1_firstExit = "door1 firstExit";
     public const string door2 = "door2";
@@ -69,4 +80,7 @@ public static class PrimitiveGateNames
     public const string top6 = "top6";
     public const string top7 = "top7";
     public const string top8 = "top8";
+    public const string top9 = "top9";
+    public const string top10 = "top10";
+    public const string top11 = "top11";
 }

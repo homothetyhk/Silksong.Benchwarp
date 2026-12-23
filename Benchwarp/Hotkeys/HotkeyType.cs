@@ -4,5 +4,6 @@ public enum HotkeyType
 {
     None,
     Letter,
+    ShiftLetter,
     Number
 }

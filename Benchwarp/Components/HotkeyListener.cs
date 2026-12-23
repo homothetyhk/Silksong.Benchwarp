@@ -25,7 +25,14 @@ public class HotkeyListener : MonoBehaviour
         {
             if (Input.GetKeyDown(letter))
             {
-                code += new HotkeyInput(HotkeyType.Letter, letter - KeyCode.A);
+                if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+                {
+                    code += new HotkeyInput(HotkeyType.ShiftLetter, 26 + letter - KeyCode.A);
+                }
+                else
+                {
+                    code += new HotkeyInput(HotkeyType.Letter, letter - KeyCode.A);
+                }
             }
         }
         for (KeyCode alpha = KeyCode.Alpha0; alpha <= KeyCode.Alpha9; alpha++)

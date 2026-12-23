@@ -49,6 +49,11 @@ namespace Benchwarp
                     defaultValue: false,
                     configDescription: new ConfigDescription(description: "See README.md for information on supported commands."));
 
+            ConfigEntry<bool> cfgIncludeBoatbugBenches = Config.Bind(
+                    configDefinition: new ConfigDefinition(section: "Menu", key: "IncludeBoatbugBenches"),
+                    defaultValue: false,
+                    configDescription: new ConfigDescription(description: "Adds warps to Boatbug benches, and a patch to allow such warps after getting Sea Swimmer."));
+
             ConfigEntry<bool> cfgRecoveryMode = Config.Bind(
                 configDefinition: new ConfigDefinition(section: "Menu", key: "RecoveryMode"),
                 defaultValue: false,
@@ -61,6 +66,7 @@ namespace Benchwarp
                 AlwaysToggleAll = cfgAlwaysToggleAll,
                 EnableDeploy = cfgEnableDeploy,
                 EnableHotkeys = cfgEnableHotkeys,
+                IncludeBoatbugBenches = cfgIncludeBoatbugBenches,
                 RecoveryMode = cfgRecoveryMode,
             });
         }
