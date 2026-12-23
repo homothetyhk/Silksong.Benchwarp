@@ -46,6 +46,7 @@ Tip: by default, some letters such as **A** are bound to actions that can cancel
 
 ## Compatibility
 - If DebugMod's *NoClip* mode is enabled, warping may cause Hornet to become immobile. This can be fixed by toggling *NoClip* again.
+- When warping while changing between submenus of the pause menu, the menu can get stuck on screen, requiring a save and quit to fix. This commonly occurs when using a hotkey which is also bound to cancel (e.g. "A", by default). This is presently only confirmed when the hotkey is pressed from within screens added by ModMenu. It is recommended to only warp from the root pause menu.
 - If a save file ends up nonloadable (e.g. respawn is set to a nonexistent respawn point), activate RecoveryMode in the Benchwarp Config (or Mod Menu). While active, any existing save file loaded from the main menu will load into Tut_01 (Moss Grotto, the first room in the game). This allows you to save your game at a safe bench, after which you should deactivate RecoveryMode.
 
 ## Credits
