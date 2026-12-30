@@ -17,6 +17,8 @@ In the menu, bench status is displayed as follows:
 - Red: unvisited.
 - Purple: locked (only used in integrations with other mods).
 
+Note: visited benches are not tracked by the game. Benchwarp cannot track benches which were visited before it was installed. Use UnlockAll mode to return to such a bench, and then it will be recorded as visited for future use in StandardBenchwarp mode.
+
 ## Dependencies
 
 - Bepinex and core Silksong modding libraries: DataManager, I18N, ModMenu, Prepatcher, FsmUtil, AssetHelper.
