@@ -11,6 +11,13 @@ namespace Benchwarp.Patches
         [HarmonyPrefix]
         private static bool OverrideGetRespawnInfo(ref string scene, ref string marker)
         {
+            // After a nonlethal death (e.g. losing the duel with Shakra) the game respawns at a temporary marker.
+            // HeroController.LocateSpawnPoint looks for that marker, so the scene must not be replaced by the bench scene.
+            if (!string.IsNullOrEmpty(PlayerDataAccess.tempRespawnScene))
+            {
+                return true;
+            }
+
             if (BenchwarpPlugin.SaveSettings.DeployInfo is Deploy.DeployInfo deploy && deploy.IsCurrentRespawn())
             {
                 scene = deploy.RespawnInfo.SceneName;
