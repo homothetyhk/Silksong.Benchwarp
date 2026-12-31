@@ -82,7 +82,8 @@ public static class ChangeScene
             IObstacleHandler handler = ModEvents.DoorwarpObstacleHandler;
             IObstacleProvider provider = ModEvents.DoorwarpObstacleProvider;
             handler.BeforeTransition(room, gate, provider);
-            
+
+            PlayerData.instance.ResetCutsceneBools();
             GameManager.instance.BeginSceneTransition(new DoorwarpSceneLoadInfo(handler, room, gate, provider)
             {
                 SceneName = gate.Self.SceneName,
