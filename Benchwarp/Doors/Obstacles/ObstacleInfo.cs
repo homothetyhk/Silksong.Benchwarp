@@ -11,7 +11,25 @@ public record ObstacleInfo(string ObjPath, ObstacleType Type, ObstacleSeverity S
 {
     public string GetObjName() => ObjPath.Split('/').Last();
     public GameObject? FindObj(Scene scene, bool warnIfNotFound = false) => scene.FindGameObject(ObjPath, warnIfNotFound);
-    public void DestroyObj(Scene scene, bool warnIfNotFound = false) => UnityEngine.Object.Destroy(FindObj(scene, warnIfNotFound));
+    public void DestroyObj(Scene scene, bool warnIfNotFound = false)
+    {
+        GameObject? obj = FindObj(scene, warnIfNotFound);
+        CleanupAdditiveSceneLoaders(obj);
+        UnityEngine.Object.Destroy(obj);
+    }
+
+    protected static void CleanupAdditiveSceneLoaders(GameObject? obj)
+    {
+        if (obj == null) return;
+        foreach (SceneAdditiveLoadConditional loader in obj.GetComponentsInChildren<SceneAdditiveLoadConditional>(true))
+        {
+            if (!loader.sceneLoaded)
+            {
+                loader.StopAllCoroutines();
+                SceneAdditiveLoadConditional._additiveSceneLoads?.Remove(loader);
+            }
+        }
+    }
 
     /// <summary>
     /// To be called by an <see cref="IObstacleHandler"/> on active scene change.
