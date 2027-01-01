@@ -331,7 +331,8 @@ public static class BaseGateList
             new UnmaskerInfo("Breakable Wall (1)/Masks", null),
             new ObstacleInfo("Breakable Wall (1)", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Breakable Wall CamLock Control", ObstacleType.Other, ObstacleSeverity.LimitsVisibility),
-            new ObstacleInfo("Breakable Wall (1)", ObstacleType.Other, ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
+            new UnmaskerInfo("Breakable Wall (2)/Masks", null),
+            new ObstacleInfo("Breakable Wall (2)", ObstacleType.Other, ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Breakable Wall", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Collapser Small", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Collapser Small (1)", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
@@ -588,7 +589,12 @@ public static class BaseGateList
     };
     public static DoorData Bay_Island_Basement__left2 { get; } = new(new(Bay_Island_Basement, left2), new(Bay_Island_Basement_03, right2));
     public static DoorData Bay_Island_Basement__top1 { get; } = new(new(Bay_Island_Basement, top1), new(Bay_Island, bot1));
-    public static DoorData Bay_Island_Basement_03__bot_sub { get; } = new(new(Bay_Island_Basement_03, bot_sub), null, new(Bay_Submersible, top1));
+    public static DoorData Bay_Island_Basement_03__bot_sub { get; } = new(new(Bay_Island_Basement_03, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("submersible_drop_sequence/sway_parent/submersible parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry)
+        ])
+    };
     public static DoorData Bay_Island_Basement_03__right2 { get; } = new(new(Bay_Island_Basement_03, right2), new(Bay_Island_Basement, left2))
     {
         Obstacles = new ([
@@ -945,7 +951,14 @@ public static class BaseGateList
             new(Bay_Treasure_Island, bot_sub)
         ])
     };
-    public static DoorData Bay_Treasure_Island__bot_sub { get; } = new(new(Bay_Treasure_Island, bot_sub), null, new(Bay_Submersible, top1));
+    public static DoorData Bay_Treasure_Island__bot_sub { get; } = new(new(Bay_Treasure_Island, bot_sub), null, new(Bay_Submersible, top1))
+    {
+        Obstacles = new ([
+            new FsmTransitionObstacleInfo("Scene States/Storm/Ocean Parent/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new FsmTransitionObstacleInfo("Scene States/Sink/Ocean Parent Return/submersible_outer", "Control", "Is Here?", "FINISHED", "Outside", ObstacleType.OpenAfterProgression, ObstacleSeverity.InterruptsEntry),
+            new ObstacleInfo("Scene States/Sink/Ocean Parent Return/Ocean Set Parent/bay_travel_boat", ObstacleType.Other, ObstacleSeverity.AbnormalVisual)
+        ])
+    };
     public static DoorData Bay_Treasure_Island__door_arrive { get; } = new(new(Bay_Treasure_Island, door_arrive));
     public static DoorData Bellshrine__left1 { get; } = new(new(Bellshrine, left1), new(Bone_05, right1));
     public static DoorData Bellshrine__right1 { get; } = new(new(Bellshrine, right1), new(Bone_03, left1))
