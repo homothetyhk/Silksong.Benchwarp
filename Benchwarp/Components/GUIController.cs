@@ -4,6 +4,7 @@ using Benchwarp.Doors;
 using Benchwarp.Events;
 using Benchwarp.Hotkeys;
 using Benchwarp.Util;
+using PrepatcherPlugin;
 using System.Collections.ObjectModel;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,8 @@ public class GUIController : MonoBehaviour
     public static readonly Vector2 TopRightCorner = new(1, 1);
 
     public GameObject warpButton = null!;
+    private Button warpButtonComponent = null!;
+    private Text warpButtonText = null!;
     public GameObject setStartButton = null!;
     public GameObject cfgmenuBtn = null!;
     public GameObject nextPageBtn = null!;
@@ -200,6 +203,10 @@ public class GUIController : MonoBehaviour
             }
             else if (!IsDisplaying) ToggleDisplay(true);
 
+            bool canWarp = PlayerData.instance == null || !PlayerDataAccess.disableSaveQuit;
+            warpButtonComponent.interactable = canWarp;
+            warpButtonText.color = canWarp ? Color.white : GlobalSettings.UI.DisabledUiTextColor;
+
 
             foreach (GameObject dropdownObj in dropdowns)
             {
@@ -283,7 +290,9 @@ public class GUIController : MonoBehaviour
         ResetBuildParameters();
 
         warpButton = BuildButton(warpOnlyMenuCanvas, "Warp", "BUTTON_LABEL(Warp)", btnOffsetX, -btnOffsetY, TopLeftCorner, true, BenchwarpPlugin.SharedSettings.GetHotkey(HotkeyActions.LastBench)); //Warp Button
-        warpButton.GetComponent<Button>().onClick.AddListener(ChangeScene.WarpToRespawn);
+        warpButtonComponent = warpButton.GetComponent<Button>();
+        warpButtonComponent.onClick.AddListener(ChangeScene.WarpToRespawn);
+        warpButtonText = warpButton.transform.Find("ButtonText").GetComponent<Text>();
 
         cfgmenuBtn = BuildButton(warpOnlyMenuCanvas, "Config", "BUTTON_LABEL(Config)", -10, -10, TopRightCorner);
         try

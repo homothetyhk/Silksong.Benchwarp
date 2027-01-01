@@ -2,6 +2,7 @@
 using Benchwarp.Components;
 using Benchwarp.Deploy;
 using Benchwarp.Events;
+using PrepatcherPlugin;
 using System.Collections.ObjectModel;
 
 namespace Benchwarp.Hotkeys;
@@ -24,8 +25,18 @@ public static class HotkeyActions
     public static ReadOnlyDictionary<string, Action> BaseHotkeys { get; } = new(new Dictionary<string, Action>
     {
         [LastBench] = ChangeScene.WarpToRespawn,
-        [StartBench] = (Action)BenchListModifiers.MenuSetToStart + ChangeScene.WarpToRespawn,
-        [WarpDeploy] = (Action)DeployManager.MenuSetRespawnToDeploy + ChangeScene.WarpToRespawn,
+        [StartBench] = () =>
+        {
+            if (PlayerData.instance != null && PlayerDataAccess.disableSaveQuit) return;
+            BenchListModifiers.MenuSetToStart();
+            ChangeScene.WarpToRespawn();
+        },
+        [WarpDeploy] = () =>
+        {
+            if (PlayerData.instance != null && PlayerDataAccess.disableSaveQuit) return;
+            DeployManager.MenuSetRespawnToDeploy();
+            ChangeScene.WarpToRespawn();
+        },
         //["TM"], // toggle menu
         [DoorWarp] = () =>
         {
@@ -68,8 +79,11 @@ public static class HotkeyActions
     {
         if (BenchList.BenchGroups.Count > groupIndex && BenchList.BenchGroups[groupIndex].Benches.Count > benchIndex)
         {
-            BenchList.BenchGroups[groupIndex].Benches[benchIndex].MenuSetBench();
-            ChangeScene.WarpToRespawn();
+            if (PlayerData.instance == null || !PlayerDataAccess.disableSaveQuit)
+            {
+                BenchList.BenchGroups[groupIndex].Benches[benchIndex].MenuSetBench();
+                ChangeScene.WarpToRespawn();
+            }
             return true;
         }
         return false;
