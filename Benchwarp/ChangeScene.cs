@@ -16,11 +16,20 @@ public static class ChangeScene
             LogError($"{nameof(WarpToRespawn)} called while GameManager is null, aborting...");
             return;
         }
+        if (PlayerData.instance != null && PlayerDataAccess.disableSaveQuit)
+        {
+            LogWarn($"{nameof(WarpToRespawn)} called while disableSaveQuit is true, aborting...");
+            return;
+        }
         ModEvents.InvokeOnBenchwarp();
         
         PlayerDataAccess.atBench = false;
         HeroController.instance.WaterCtrl?.ExitWaterRegionIfInside();
         HeroController.instance.ResetSaltEffect();
+        if (GameCameras.SilentInstance != null && GameCameras.SilentInstance.cameraController != null)
+        {
+            GameCameras.SilentInstance.cameraController.IsBloomForced = false;
+        }
 
         gm.SaveGame((worked) =>
         {
@@ -65,6 +74,10 @@ public static class ChangeScene
             }
             HeroController.instance.cState.nearBench = false;
             HeroController.instance.WaterCtrl?.ExitWaterRegionIfInside();
+        }
+        if (GameCameras.SilentInstance != null && GameCameras.SilentInstance.cameraController != null)
+        {
+            GameCameras.SilentInstance.cameraController.IsBloomForced = false;
         }
 
         SceneLoad load = GameManager.instance.sceneLoad;
