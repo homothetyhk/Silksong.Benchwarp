@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Benchwarp.Doors.Obstacles;
@@ -10,6 +11,8 @@ public record GameObjectActiveObstacleInfo(string ObjPath, bool Active, Obstacle
 {
     public override void Open(Scene scene)
     {
-        FindObj(scene)?.SetActive(Active);
+        GameObject? obj = FindObj(scene);
+        if (!Active) CleanupAdditiveSceneLoaders(obj);
+        obj?.SetActive(Active);
     }
 }
