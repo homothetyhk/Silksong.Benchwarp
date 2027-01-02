@@ -331,7 +331,6 @@ public static class BaseGateList
             new UnmaskerInfo("Breakable Wall (1)/Masks", null),
             new ObstacleInfo("Breakable Wall (1)", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Breakable Wall CamLock Control", ObstacleType.Other, ObstacleSeverity.LimitsVisibility),
-            new ObstacleInfo("Breakable Wall (1)", ObstacleType.Other, ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Breakable Wall", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Collapser Small", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo()),
             new ObstacleInfo("Collapser Small (1)", ObstacleType.Other, ObstacleSeverity.LimitsRoomAccess | ObstacleSeverity.LimitsVisibility, new PersistentBoolSaveInfo())
