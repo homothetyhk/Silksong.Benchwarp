@@ -37,6 +37,7 @@ public class GUIController : MonoBehaviour
     public GameObject doorFlipButton = null!;
     public GameObject doorSelectPrevButton = null!;
     public GameObject doorAreaDropdown = null!;
+    public GameObject doorPrefixDropdown = null!;
     public GameObject doorRoomDropdown = null!;
     public GameObject doorDoorDropdown = null!;
     public GameObject doorConfigButton = null!;
@@ -146,6 +147,20 @@ public class GUIController : MonoBehaviour
                 warpOnlyMenuCanvas.SetActive(false);
                 doorMenuCanvas.SetActive(true);
                 deployMenuCanvas.SetActive(false);
+                doorAreaDropdown.SetActive(true);
+                doorAreaDropdown.GetComponent<DropdownRadioSwitch>().Deselect();
+                doorPrefixDropdown.SetActive(false);
+                doorPrefixDropdown.GetComponent<DropdownRadioSwitch>().Deselect();
+                break;
+            case Settings.MenuMode.DoorWarpPrefix:
+                benchMenuCanvas.SetActive(false);
+                warpOnlyMenuCanvas.SetActive(false);
+                doorMenuCanvas.SetActive(true);
+                deployMenuCanvas.SetActive(false);
+                doorAreaDropdown.SetActive(false);
+                doorAreaDropdown.GetComponent<DropdownRadioSwitch>().Deselect();
+                doorPrefixDropdown.SetActive(true);
+                doorPrefixDropdown.GetComponent<DropdownRadioSwitch>().Deselect();
                 break;
             case Settings.MenuMode.WarpOnly:
                 benchMenuCanvas.SetActive(false);
@@ -381,9 +396,16 @@ public class GUIController : MonoBehaviour
         areaSwitch.GetComponent<Button>().onClick.AddListener(areaSwitch.ToggleDropdown);
         areaSwitch.Populate(DoorList.RoomGroups.Select(g => g.MenuArea), autoOpen: false, localizable: true);
 
+        // Create a new button that superimposes with the above, but is toggled active/inactive on mode change
+        doorPrefixDropdown = BuildButton(doorMenuCanvas, "Prefixes", "BUTTON_LABEL(Prefixes)", -255, -btnOffsetY, TopRightCorner);
+        DropdownRadioSwitch prefixSwitch = doorPrefixDropdown.AddComponent<DropdownRadioSwitch>();
+        prefixSwitch.Init(doorPrefixDropdown, "Prefixes", 5, MaxPages(DoorList.RoomGroupsByPrefix.Count, 5));
+        prefixSwitch.GetComponent<Button>().onClick.AddListener(prefixSwitch.ToggleDropdown);
+        prefixSwitch.Populate(DoorList.RoomGroupsByPrefix.Select(g => g.MenuArea), autoOpen: false, localizable: false);
+
         doorRoomDropdown = BuildButton(doorMenuCanvas, "Rooms", "BUTTON_LABEL(Rooms)", btnOffsetX + (int)(5.5f * btnWidth), -btnOffsetY, TopLeftCorner);
         DropdownRadioSwitch roomSwitch = doorRoomDropdown.AddComponent<DropdownRadioSwitch>();
-        roomSwitch.Init(doorRoomDropdown, "Rooms", 6, MaxPages(DoorList.MaxRoomsPerArea, 6));
+        roomSwitch.Init(doorRoomDropdown, "Rooms", 6, MaxPages(Math.Max(DoorList.MaxRoomsPerArea, DoorList.MaxRoomsPerPrefix), 6));
         roomSwitch.GetComponent<Button>().onClick.AddListener(roomSwitch.ToggleDropdown);
         
         doorDoorDropdown = BuildButton(doorMenuCanvas, "Doors", "BUTTON_LABEL(Doors)", btnOffsetX + (int)(1.5f * btnWidth), -btnOffsetY, TopLeftCorner);
@@ -391,7 +413,7 @@ public class GUIController : MonoBehaviour
         doorSwitch.Init(doorDoorDropdown, "Doors", 2, MaxPages(DoorList.MaxDoorsPerRoom, 2));
         doorSwitch.GetComponent<Button>().onClick.AddListener(doorSwitch.ToggleDropdown);
 
-        doorSelector.Setup(areaSwitch, roomSwitch, doorSwitch, DoorList.RoomGroups);
+        doorSelector.Setup(areaSwitch, prefixSwitch, roomSwitch, doorSwitch);
     }
 
     private void BuildDeployMenu()

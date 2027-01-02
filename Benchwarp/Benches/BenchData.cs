@@ -26,6 +26,7 @@ public record BenchData(string BenchName, string MenuArea, IRespawnInfo RespawnI
         {
             case Settings.MenuMode.UnlockAll:
             case Settings.MenuMode.DoorWarp:
+            case Settings.MenuMode.DoorWarpPrefix:
                 break;
             case Settings.MenuMode.WarpOnly:
                 return false;

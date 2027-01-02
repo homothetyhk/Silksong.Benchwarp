@@ -11,6 +11,7 @@ public static class HotkeyActions
     public const string LastBench = "LB";
     public const string StartBench = "SB";
     public const string DoorWarp = "DW";
+    public const string DoorWarpPrefix = "DP";
     public const string NextPage = "NP";
     public const string WarpDeploy = "WD";
     public const string DeployBench = "DB";
@@ -30,6 +31,11 @@ public static class HotkeyActions
         [DoorWarp] = () =>
         {
             if (BenchwarpPlugin.ConfigSettings.MenuMode != Settings.MenuMode.DoorWarp) BenchwarpPlugin.ConfigSettings.MenuMode = Settings.MenuMode.DoorWarp;
+            else BenchwarpPlugin.ConfigSettings.MenuMode = Settings.MenuMode.StandardBenchwarp;
+        },
+        [DoorWarpPrefix] = () =>
+        {
+            if (BenchwarpPlugin.ConfigSettings.MenuMode != Settings.MenuMode.DoorWarpPrefix) BenchwarpPlugin.ConfigSettings.MenuMode = Settings.MenuMode.DoorWarpPrefix;
             else BenchwarpPlugin.ConfigSettings.MenuMode = Settings.MenuMode.StandardBenchwarp;
         },
         [DeployBench] = () => DeployManager.DeployAtHero(), // deploy bench
