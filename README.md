@@ -9,7 +9,8 @@ Benchwarp has various modes which can be selected in the config, or from the mod
 - StandardBenchwarp: Only warp to visited benches.
 - WarpOnly: Only warp to the current respawn.
 - UnlockAll: Warp to any bench.
-- Doorwarp: Warp to any door transition.
+- Doorwarp: Warp to any door transition. Sorted by area.
+- DoorwarpPrefix: Warp to any door transition. Sorted by room prefix.
 
 In the menu, bench status is displayed as follows:
 - Yellow: current respawn.
@@ -32,6 +33,7 @@ Benchwarp supports hotkeys which can be used in place of menu buttons while the 
 - **LB**: **L**ast **B**ench (equivalent to just clicking Warp).
 - **SB**: **S**tart **B**ench (equivalent to clicking Set Start, then Warp).
 - **DW**: **D**oor **W**arp (equivalent to selecting Door Warp as the menu mode). If used while Door Warp is enabled, switches the mode to Standard Benchwarp.
+- **DP**: **D**oor Warp **P**refix (equivalent to selecting Door Warp Prefix as the menu mode). If used while Door Warp Prefix is enabled, switches the mode to Standard Benchwarp.
 - **NP**: **N**ext **P**age (equivalent to clicking the pages button).
 - **DB**: **D**eploy **B**ench (equivalent to clicking the Deploy button).
 - **WD**: **W**arp **D**eploy (equivalent to clicking the Set Deploy button, then Warp).

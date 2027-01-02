@@ -10,6 +10,8 @@ public enum MenuMode
     WarpOnly,
     [Description("UnlockAll: warp to any bench.")]
     UnlockAll,
-    [Description("DoorWarp: warp to room transitions.")]
+    [Description("DoorWarp: warp to room transitions. Sorted by area.")]
     DoorWarp,
+    [Description("DoorWarpPrefix: warp to room transitions. Sorted by room prefix.")]
+    DoorWarpPrefix,
 }

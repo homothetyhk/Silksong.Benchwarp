@@ -14,6 +14,7 @@ public class SharedSettingsData
                 [HotkeyActions.LastBench] = HotkeyActions.LastBench,
                 [HotkeyActions.StartBench] = HotkeyActions.StartBench,
                 [HotkeyActions.DoorWarp] = HotkeyActions.DoorWarp,
+                [HotkeyActions.DoorWarpPrefix] = HotkeyActions.DoorWarpPrefix,
                 [HotkeyActions.NextPage] = HotkeyActions.NextPage,
                 [HotkeyActions.WarpDeploy] = HotkeyActions.WarpDeploy,
                 [HotkeyActions.DeployBench] = HotkeyActions.DeployBench,
